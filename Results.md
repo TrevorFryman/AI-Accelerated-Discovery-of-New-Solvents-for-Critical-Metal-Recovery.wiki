@@ -128,7 +128,7 @@ The .csv file generated is too large for GitHub to make it searchable as it curr
 <img width="750" height="600" alt="feature_importance" src="https://github.com/user-attachments/assets/be6589e5-5460-40ee-ab0b-69e4ccbf12dd" />
 <img width="600" height="525" alt="actual_vs_predicted" src="https://github.com/user-attachments/assets/2d2ff570-3614-432b-a1b7-6e3d5557c829" />
 
-_[Feature Importance Data Sheet](https://github.com/TrevorFryman/AI-Accelerated-Discovery-of-New-Solvents-for-Critical-Metal-Recovery/blob/main/PersonalPrediction/results/DescriptorBasedRandomForest/feature_importances.csv)
+_[Feature Importance Data Sheet](https://github.com/TrevorFryman/AI-Accelerated-Discovery-of-New-Solvents-for-Critical-Metal-Recovery/blob/main/PersonalPrediction/results/DescriptorBasedRandomForest/feature_importances.csv)_
 
 ```json
 {
