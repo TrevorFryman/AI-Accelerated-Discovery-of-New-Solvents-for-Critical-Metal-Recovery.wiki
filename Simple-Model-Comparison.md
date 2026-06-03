@@ -228,19 +228,22 @@ Consider if:
 ## 7. Visualizations
 
 ### Performance Comparison Chart
-![Model Performance Chart](C:/dev/PersonalPrediction/results/ModelComparison/model_comparison_chart.png)
 
-The three-panel chart shows MAE, RMSE, and R² across all models, visually highlighting XGBoost's superiority.
+<img width="750" height="200" alt="model_comparison_chart" src="https://github.com/user-attachments/assets/98bf74d2-e614-48ff-8474-b9bfb20c0c54" />
+
+_The three-panel chart shows MAE, RMSE, and R² across all models, visually highlighting XGBoost's superiority._
 
 ### Model Ranking Chart
-![Model Ranking](C:/dev/PersonalPrediction/results/ModelComparison/model_ranking.png)
 
-Ranked display showing #1 (XGBoost) through #4 (Linear Regression) with exact metrics.
+<img width="900" height="450" alt="model_ranking" src="https://github.com/user-attachments/assets/10599267-0d5f-4e47-842f-b0b57069b9c2" />
+
+_Ranked display showing #1 (XGBoost) through #4 (Linear Regression) with exact metrics._
 
 ### Performance Heatmap
-![Performance Heatmap](C:/dev/PersonalPrediction/results/ModelComparison/model_comparison_heatmap.png)
 
-Normalized heatmap showing relative performance across all three metrics, with green indicating stronger performance.
+<img width="700" height="450" alt="model_comparison_heatmap" src="https://github.com/user-attachments/assets/26206d59-0a52-4627-93a0-6b58fbb8f297" />
+
+_Normalized heatmap showing relative performance across all three metrics, with green indicating stronger performance._
 
 ---
 
