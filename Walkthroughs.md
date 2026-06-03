@@ -243,7 +243,7 @@ Use the carousel below to see all evaluation plots across all four models:
 ![Linear Regression Actual vs Predicted](C:/Users/trevo/.gemini/antigravity-ide/brain/a0a400d5-fbee-46a0-be5a-fe2d1b0ee064/actual_vs_predicted.png)
 ````
 
-# RDKit Molecular Descriptor Generation Walkthrough
+# Walkthrough: RDKit Molecular Descriptor Generation
 
 We have successfully generated RDKit molecular descriptors from both DES component SMILES strings and produced an enriched dataset ready for machine learning.
 
