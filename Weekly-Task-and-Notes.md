@@ -81,7 +81,8 @@ g. python pipeline.py --config config.yaml
 **6/4/2026**
 * PCB board disassembly for about 2 hours
 * Weekly meeting 2 with Kailong
-* Worked a little more on GitHub page organization
-* 
+* Worked more on GitHub page organization
+* Start planning to use more types of molecular descriptors
 
 **6/5/2026**
+* 
