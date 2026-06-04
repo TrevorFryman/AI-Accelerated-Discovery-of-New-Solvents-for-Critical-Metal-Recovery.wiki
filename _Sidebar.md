@@ -3,6 +3,7 @@
 * [[Project Organization]]
 
 ### Simple Models
+* [[AI Prompts Used]]
 * [[Implementation Plan]]
 * [[Code of Simple Models]]
 * [[Walkthroughs]]
