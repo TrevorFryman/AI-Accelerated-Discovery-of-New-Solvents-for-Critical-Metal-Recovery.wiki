@@ -2,7 +2,7 @@
 * [[Home]]
 * [[Project Organization]]
 
-### Simple Models
+### Getting Started - Simple Models
 * [[AI Prompts Used]]
 * [[Implementation Plan]]
 * [[Code of Simple Models]]
