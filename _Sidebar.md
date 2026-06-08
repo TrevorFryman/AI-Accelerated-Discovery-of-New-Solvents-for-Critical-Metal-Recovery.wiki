@@ -12,6 +12,7 @@
 
 ### Model Improvement and Creation
 * [[Molecular Representation Basics]]
+* [[Predicting Solvent Greenness]]
 
 ### Documentation
 * [[Weekly Task and Notes]]
