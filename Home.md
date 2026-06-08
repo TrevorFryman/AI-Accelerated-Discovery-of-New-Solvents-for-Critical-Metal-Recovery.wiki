@@ -2,7 +2,7 @@ Welcome to the AI Accelerated Discovery of New Solvents for Critical Metal Recov
 
 Provided here is a documentation of all the work I have done for my REU project at the University of Kentucky during the summer of 2026.
 
-Models were developed using a provided dataset: [Dataset](https://github.com/TrevorFryman/AI-Accelerated-Discovery-of-New-Solvents-for-Critical-Metal-Recovery/blob/main/PersonalPrediction/data/Melting_temperature_appended_35il_03082026.csv)
+Simple ML models were developed using a provided dataset: [Dataset](https://github.com/TrevorFryman/AI-Accelerated-Discovery-of-New-Solvents-for-Critical-Metal-Recovery/blob/main/PersonalPrediction/data/Melting_temperature_appended_35il_03082026.csv)
 
 Required imports for simple ML models:
 * pandas
