@@ -85,4 +85,32 @@ g. python pipeline.py --config config.yaml
 * Start planning to use more types of molecular descriptors
 
 **6/5/2026**
-* 
+* Shared research plan with REU group
+* Notes on types of DESs and molecular descriptors
+
+# Week 2
+
+## Tasks
+
+1. Read the review paper, develop an understanding of molecular descriptors and graph-based molecular representations
+
+See [[Molecular Representation Basics]] for detailed notes.
+
+2. Build your own machine learning model to predict solvent greenness. Follow the method in this paper and reproduce their strategy.
+
+
+
+3. PCB disassembly
+
+**6/8/2026**
+* PCB Board disassembly
+* Completed task 1 for the week
+* Generated a markdown page for task one to put into GitHub Wiki
+
+**6/9/2026**
+
+**6/10/2026**
+
+**6/11/2026**
+
+**6/12/2026**
