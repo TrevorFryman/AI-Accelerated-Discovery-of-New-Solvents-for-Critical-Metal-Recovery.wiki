@@ -10,6 +10,9 @@
 * [[Results]]
 * [[Simple Model Comparison]]
 
+### Model Improvement and Creation
+* [[Molecular Representation Basics]]
+
 ### Documentation
 * [[Weekly Task and Notes]]
 
