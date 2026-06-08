@@ -4,7 +4,7 @@ Provided here is a documentation of all the work I have done for my REU project 
 
 Models were developed using a provided dataset: [Dataset](https://github.com/TrevorFryman/AI-Accelerated-Discovery-of-New-Solvents-for-Critical-Metal-Recovery/blob/main/PersonalPrediction/data/Melting_temperature_appended_35il_03082026.csv)
 
-Required imports:
+Required imports for simple ML models:
 * pandas
 * numpy
 * scikit-learn
@@ -12,3 +12,5 @@ Required imports:
 * seaborn
 * xgboost
 * rdkit
+
+Required imports for improved ML model:
