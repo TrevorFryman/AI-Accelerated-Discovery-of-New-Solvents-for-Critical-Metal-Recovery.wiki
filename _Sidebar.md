@@ -11,10 +11,10 @@
 * [[Walkthroughs]]
 * [[Results]]
 * [[Simple Model Comparison]]
-### Greenness ML Model
+### Improvement - Greenness ML Models
 * [[Molecular Representation Basics]]
 * [[Predicting Solvent Greenness]]
-*
+* [[Greenness ML Model Generation]]
 ### Documentation
 * [[Weekly Task and Notes]]
 ### Discussion
