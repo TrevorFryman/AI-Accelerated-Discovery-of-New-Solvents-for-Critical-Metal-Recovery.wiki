@@ -26,7 +26,7 @@ Create a personalized model for predicting a solvent's greenness.
 
 ### Exploratory Data Analysis
 ```
-Load the GSK solvent dataset.
+Load the GSK_dataset.csv.
 
 Perform an initial inspection of the dataset.
 
@@ -106,3 +106,204 @@ EDA_Report_Final.md
 Generate publication-quality figures.
 ```
 
+### Morgan Fingerprints
+```
+Using the SMILES column from the GSK_dataset.csv:
+
+Generate Morgan fingerprints.
+
+Requirements:
+- Radius = 2
+- nBits = 2048
+
+Save fingerprints as:
+Morgan_Features.csv
+
+Generate:
+generate_morgan_features.py
+
+Load Morgan_Features.csv.
+
+Train an XGBoost regression model.
+
+Target:
+G-score
+
+Requirements:
+- 80/20 train-test split
+- random_state=42
+
+Report:
+- RMSE
+- MAE
+- R²
+
+Generate:
+train_morgan_baseline.py
+
+Using the Morgan fingerprint model:
+
+Perform:
+- 5-fold cross-validation
+- Out-of-fold predictions
+
+Calculate:
+- RMSE
+- MAE
+- R²
+
+Generate parity plots and residual plots.
+
+Optimize the Morgan fingerprint XGBoost model.
+
+Tune:
+- n_estimators
+- max_depth
+- learning_rate
+- subsample
+
+Use RandomizedSearchCV.
+
+Save the best model.
+
+Create a complete Morgan fingerprint model report.
+
+Include:
+- Model architecture
+- Hyperparameters
+- Validation metrics
+- Cross-validation results
+- Strengths
+- Weaknesses
+
+Save as:
+Morgan_Model_Report.md
+```
+
+### RDKit
+```
+Using RDKit:
+
+Generate molecular descriptors from all solvent SMILES in the GSK_dataset.csv file.
+
+Include:
+- Molecular Weight
+- LogP
+- TPSA
+- HBD
+- HBA
+- Rotatable Bonds
+- Ring Count
+
+Save as:
+RDKit_Features.csv
+
+Load RDKit_Features.csv.
+
+Train an XGBoost regression model.
+
+Target:
+G-score
+
+Report:
+- RMSE
+- MAE
+- R²
+
+Save model.
+
+Evaluate the RDKit XGBoost model.
+
+Perform:
+- 5-fold cross-validation
+- Out-of-fold predictions
+
+Generate:
+- Residual plots
+- Parity plots
+
+Optimize the RDKit descriptor model.
+
+Tune:
+- n_estimators
+- max_depth
+- learning_rate
+- subsample
+
+Compare baseline and optimized models.
+
+Analyze the optimized RDKit model.
+
+Generate:
+- Feature importance plot
+- SHAP analysis
+
+Determine which descriptors most strongly influence G-score predictions.
+
+Create:
+RDKit_Interpretability_Report.md
+```
+
+### ChemBERTa
+```
+Using ChemBERTa:
+
+Generate molecular embeddings from solvent SMILES in the GSK_dataset.csv file.
+
+Requirements:
+- Use pretrained ChemBERTa model
+- Generate embeddings for every solvent
+
+Save as:
+ChemBERTa_Features.csv
+
+Generate:
+generate_chemberta_embeddings.py
+
+Load ChemBERTa_Features.csv.
+
+Train an XGBoost regression model.
+
+Target:
+G-score
+
+Calculate:
+- RMSE
+- MAE
+- R²
+
+Save model.
+
+Evaluate the ChemBERTa model.
+
+Perform:
+- 5-fold cross validation
+- Out-of-fold predictions
+
+Generate:
+- Residual plots
+- Prediction plots
+
+Optimize the ChemBERTa XGBoost model.
+
+Tune:
+- n_estimators
+- max_depth
+- learning_rate
+- subsample
+
+Compare baseline and optimized performance.
+
+Create a complete ChemBERTa model report.
+
+Include:
+- Embedding generation methodology
+- XGBoost architecture
+- Validation metrics
+- Cross-validation results
+- Advantages
+- Limitations
+
+Save as:
+ChemBERTa_Model_Report.md
+```
