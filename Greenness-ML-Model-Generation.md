@@ -24,6 +24,28 @@ Create a personalized model for predicting a solvent's greenness.
 
 ## Prompts:
 
+### Project Constraints
+```
+Project Context:
+
+Goal:
+Predict solvent G-scores using XGBoost.
+
+Descriptor methods being compared:
+1. Morgan Fingerprints
+2. RDKit Descriptors
+3. ChemBERTa Embeddings
+
+Requirements:
+- Use identical train/test splits
+- Use identical random seeds
+- Use identical evaluation metrics
+- Use RMSE, MAE, and R²
+- Save all outputs to organized folders
+
+Do not modify previous scripts unless explicitly instructed.
+```
+
 ### Exploratory Data Analysis
 ```
 Load the GSK_dataset.csv.
@@ -76,7 +98,7 @@ Generate:
 Data_Quality_Report.md
 
 Do not modify the dataset.
-
+------------------------------------------------------------------------
 Using RDKit:
 1. Convert all SMILES to molecules.
 2. Calculate:
@@ -122,9 +144,11 @@ Morgan_Features.csv
 Generate:
 generate_morgan_features.py
 
+Validate the fingerprints and generate a summary report.
+------------------------------------------------------------------------
 Load Morgan_Features.csv.
 
-Train an XGBoost regression model.
+Train an XGBoost regression model for Morgan fingerprints.
 
 Target:
 G-score
@@ -153,7 +177,7 @@ Calculate:
 - R²
 
 Generate parity plots and residual plots.
-
+------------------------------------------------------------------------
 Optimize the Morgan fingerprint XGBoost model.
 
 Tune:
@@ -197,7 +221,7 @@ Include:
 
 Save as:
 RDKit_Features.csv
-
+------------------------------------------------------------------------
 Load RDKit_Features.csv.
 
 Train an XGBoost regression model.
@@ -221,7 +245,7 @@ Perform:
 Generate:
 - Residual plots
 - Parity plots
-
+------------------------------------------------------------------------
 Optimize the RDKit descriptor model.
 
 Tune:
@@ -259,7 +283,7 @@ ChemBERTa_Features.csv
 
 Generate:
 generate_chemberta_embeddings.py
-
+------------------------------------------------------------------------
 Load ChemBERTa_Features.csv.
 
 Train an XGBoost regression model.
@@ -277,13 +301,13 @@ Save model.
 Evaluate the ChemBERTa model.
 
 Perform:
-- 5-fold cross validation
+- 5-fold cross-validation
 - Out-of-fold predictions
 
 Generate:
 - Residual plots
 - Prediction plots
-
+------------------------------------------------------------------------
 Optimize the ChemBERTa XGBoost model.
 
 Tune:
@@ -306,4 +330,20 @@ Include:
 
 Save as:
 ChemBERTa_Model_Report.md
+```
+### Model Comparison
+```
+Compare Morgan Fingerprints, RDKit Descriptors, and ChemBERTa embeddings using identical XGBoost workflows.
+
+Generate:
+1. Model comparison table
+2. RMSE comparison
+3. MAE comparison
+4. R² comparison
+5. Statistical significance testing
+6. Computational cost comparison
+7. Recommendation for future solvent and DES property prediction
+
+Save as:
+Final_Descriptor_Comparison_Report.md
 ```
