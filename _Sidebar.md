@@ -3,6 +3,7 @@
 * [[Project Organization]]
 
 ### Getting Started - Simple Models
+* [[Understanding Deep Eutectic Solvents]]
 * [[AI Prompts Used]]
 * [[Implementation Plan]]
 * [[Code of Simple Models]]
