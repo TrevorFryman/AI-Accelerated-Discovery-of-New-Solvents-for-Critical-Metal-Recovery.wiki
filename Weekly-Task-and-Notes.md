@@ -7,13 +7,7 @@ See [[Understanding Deep Eutectic Solvents]] for notes.
 
 2. Get started with vibe coding tools (Antigravity IDE, ChatGPT, VS Code, Codex); learn basic Python environment setup, package management, and how to run .py files.
 
-**Antigravity IDE:** an agent-first development platform designed to shift AI coding from simple autocomplete suggestions to fully autonomous, task-oriented workflows. Key features include a “mission control” for multiple autonomous AI agents to work on complex, multi-step tasks in parallel, cross-surface operation to allow agents to read files, write code, run terminal commands, and open integrated browsers to test their own web applications
-
-**ChatGPT:** advanced artificial intelligence chatbot created by OpenAI. It uses natural language processing to understand prompts and generates human-like responses. GPT stands for generative pre-trained transforming and allows for a conversation like interface with back-and-forth dialogue. 
-
-**VS Code:** A free, lightweight, and highly customizable code editor developed by Microsoft. Key features include cross-platform availability, IntelliSense, an extensions marketplace to allow you to install thousands of plugins, themes, and languages, as well as an integrated terminal to allow you to run scripts and commands without leaving the app.
-
-**Codex:** Standalone desktop application (and IDE integration) that acts as an autonomous engineering partner. Can read your entire codebase instead of just snippets like a chatbot, work across multiple files, run tests, and spin up complete applications. It can also be used for general workplace tasks by automating workflows, consolidating spreadsheets, and building documents from scattered information.
+See [[Vibe Coding Tools]] for notes.
 
 3. Digest the ML code shared (from Kailong) and understand the overall framework.
 
