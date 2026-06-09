@@ -17,6 +17,10 @@
 * [[Molecular Representation Basics]]
 * [[Predicting Solvent Greenness]]
 
+### Greenness Prediction ML Model
+
+* 
+
 ### Documentation
 * [[Weekly Task and Notes]]
 
