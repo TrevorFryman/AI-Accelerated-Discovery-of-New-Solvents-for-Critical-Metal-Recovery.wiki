@@ -4,6 +4,7 @@
 
 ### Getting Started - Simple Models
 * [[Understanding Deep Eutectic Solvents]]
+* [[Vibe Coding Tools]]
 * [[AI Prompts Used]]
 * [[Implementation Plan]]
 * [[Code of Simple Models]]
