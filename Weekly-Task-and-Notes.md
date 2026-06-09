@@ -98,7 +98,7 @@ See [[Molecular Representation Basics]] for detailed notes.
 
 2. Build your own machine learning model to predict solvent greenness. Follow the method in this paper and reproduce their strategy.
 
-
+See [[Predicting Solvent Greenness]] for detailed notes.
 
 3. PCB disassembly
 
@@ -108,6 +108,11 @@ See [[Molecular Representation Basics]] for detailed notes.
 * Generated a markdown page for task one to put into GitHub Wiki
 
 **6/9/2026**
+* Complete task 2 for the week,
+* Generated a markdown page for task w to put into GitHub Wiki
+* Copied green_solvents repository into mine
+* Weekly meeting 3 with Kailong
+* Begin development of a solvent greenness prediction model 
 
 **6/10/2026**
 
