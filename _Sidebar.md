@@ -24,4 +24,5 @@
 
 ### Conclusion
 * 
+* [[Poster]]
 * [[Resources]]
