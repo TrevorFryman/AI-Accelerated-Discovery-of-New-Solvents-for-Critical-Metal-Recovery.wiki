@@ -15,6 +15,8 @@
 * [[Molecular Representation Basics]]
 * [[Predicting Solvent Greenness]]
 * [[Greenness ML Model Generation]]
+* [[Results for Track 1]]
+* [[Results for Track 2]]
 ### Documentation
 * [[Weekly Task and Notes]]
 ### Discussion
