@@ -1,3 +1,6 @@
+# Creating a Machine Learning Model to Predict Greenness of a Solvent
+_Two tracks were developed for vibe coding. Track 1 is more condensed and features fewer prompts, giving the AI agents more freedom to develop code. This track will be highly reliant on human input for fine-tuning. Track 2 features more prompts, making the AI agents follow specific instructions. Fine-tuning will be done here, but it will not be as detailed since optimization and tuning are requested in the prompts._
+
 ## Objective: 
 Create a personalized model for predicting a solvent's greenness.
 * Model that finds the G-score of solvents
@@ -22,7 +25,172 @@ Create a personalized model for predicting a solvent's greenness.
 > 4. Model Comparison 
 >> i. Before and after fine-tuning
 
-## Prompts:
+## Track 1 Prompts:
+
+### Project Architecture and Exploratory Data Analysis
+```
+You are an expert in cheminformatics, machine learning, and Python development.
+
+I am developing a machine learning workflow to predict the greenness score (G-score) of solvents using the GSK solvent sustainability dataset.
+
+Project Goal:
+Develop three separate XGBoost regression models that predict solvent G-scores using different molecular representations while keeping all machine learning settings identical.
+
+Representations to Compare:
+1. Morgan Fingerprints
+2. RDKit Molecular Descriptors
+3. ChemBERTa Embeddings
+
+The purpose of the project is to determine which molecular representation produces the most accurate and robust predictions while controlling for the machine learning algorithm.
+
+Requirements:
+1. Create a complete project structure.
+2. Generate reproducible Python scripts.
+3. Use best practices for cheminformatics workflows.
+4. Create folders for:
+   * data
+   * descriptors
+   * models
+   * results
+   * figures
+   * notebooks
+   * logs
+
+Exploratory Data Analysis Tasks:
+
+1. Load the GSK solvent dataset.
+2. Display:
+   * dataset shape
+   * column names
+   * missing values
+   * duplicate entries
+3. Summarize the target G-score distribution.
+4. Create:
+   * histogram of G-score
+   * boxplot of G-score
+   * correlation analysis where applicable
+5. Identify data quality issues.
+6. Produce an EDA report saved as EDA_Report.md.
+
+Generate:
+* exploratory_analysis.py
+* EDA_Report.md
+* all figures saved automatically
+
+Ensure all code is production-ready and thoroughly commented.
+```
+
+### Model Construction
+```
+Build a complete machine learning workflow for solvent G-score prediction.
+
+Dataset:
+GSK solvent sustainability dataset.
+
+Target Variable:
+G-score
+
+Machine Learning Model:
+XGBoost Regressor
+
+Create three independent pipelines:
+
+Pipeline A:
+Morgan Fingerprints
+
+Pipeline B:
+RDKit Molecular Descriptors
+
+Pipeline C:
+ChemBERTa Embeddings
+
+Requirements:
+1. Use identical train/test splits across all pipelines.
+2. Use identical random seeds.
+3. Use identical XGBoost hyperparameters initially.
+4. Store each descriptor set separately.
+5. Save each trained model.
+
+Evaluation Metrics:
+* RMSE
+* MAE
+* R²
+
+Validation Requirements:
+1. 5-fold Cross Validation
+2. Out-of-Fold Predictions
+3. Model Stability Analysis across multiple random seeds
+4. Learning Curves
+5. Residual Analysis
+
+Outputs:
+
+For each model generate:
+* training metrics
+* test metrics
+* cross-validation metrics
+* parity plot (actual vs predicted)
+* residual plot
+* feature importance plot where applicable
+
+Save all outputs into organized folders.
+
+Generate the following scripts:
+* generate_morgan_features.py
+* generate_rdkit_features.py
+* generate_chemberta_features.py
+* train_morgan_xgb.py
+* train_rdkit_xgb.py
+* train_chemberta_xgb.py
+
+All scripts should be executable independently.
+```
+
+### Fine-Tuning and Comparison
+```
+Using the previously trained Morgan, RDKit, and ChemBERTa XGBoost models, perform a rigorous comparison study.
+
+Tasks:
+1. Fine-tune each XGBoost model independently using:
+   * n_estimators
+   * max_depth
+   * learning_rate
+   * subsample
+   * colsample_bytree
+2. Use randomized search or Bayesian optimization.
+3. Compare model performance before and after optimization.
+
+Evaluation Metrics:
+* RMSE
+* MAE
+* R²
+
+Validation:
+* 5-fold Cross Validation
+* Out-of-Fold Predictions
+* Model Stability Analysis
+
+Generate:
+1. Model comparison table
+2. Statistical summary table
+3. Performance ranking
+4. Before-vs-after tuning comparison
+5. Publication-quality figures
+
+Create:
+* compare_models.py
+* hyperparameter_optimization.py
+* final_model_report.md
+
+The final report should explain:
+* Which descriptor representation performed best
+* Which representation was most computationally efficient
+* Which representation is recommended for future solvent and DES property prediction projects
+* Limitations of each representation
+* Future work recommendations
+```
+
+## Track 2 Prompts:
 
 ### Project Constraints
 ```
