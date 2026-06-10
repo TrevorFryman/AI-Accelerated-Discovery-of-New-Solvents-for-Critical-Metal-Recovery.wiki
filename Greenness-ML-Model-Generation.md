@@ -539,7 +539,7 @@ Final_Descriptor_Comparison_Report.md
 ### Track 1
 * Project Architecture and Exploratory Data Analysis: Claude Sonnet 4.6 (Thinking) on Antigravity IDE
 
-* Model Construction: 
+* Model Construction: Claude Sonnet 4.6 (Thinking) on Antigravity IDE
 
 * Fine-Tuning and Model Comparison:
 
