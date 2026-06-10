@@ -7,7 +7,7 @@
 * [[Digest ML Code]]
 * [[AI Prompts Used]]
 * [[Implementation Plan]]
-* [[Code of Simple Models]]
+* [[Code for Simple Models]]
 * [[Walkthroughs]]
 * [[Results]]
 * [[Simple Model Comparison]]
