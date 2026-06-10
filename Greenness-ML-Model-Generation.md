@@ -347,3 +347,13 @@ Generate:
 Save as:
 Final_Descriptor_Comparison_Report.md
 ```
+
+## AI Agents Used
+
+* Exploratory Data Analysis: 
+
+* Morgan Fingerprints:
+
+* RDKit:
+
+* Model Comparison: 
