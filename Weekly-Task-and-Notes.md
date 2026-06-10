@@ -82,7 +82,11 @@ See [[Predicting Solvent Greenness]] for detailed notes.
 * Begin development of a solvent greenness prediction model 
 
 **6/10/2026**
+* REU meeting - Methods and materials
+* PCB board disassembly
+* Began vibe coding of greenness ML models - Track 1
 
 **6/11/2026**
+* 
 
 **6/12/2026**
