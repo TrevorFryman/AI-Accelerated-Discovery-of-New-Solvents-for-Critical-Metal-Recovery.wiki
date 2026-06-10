@@ -81,7 +81,13 @@ Ensure all code is production-ready and thoroughly commented.
 ```
 
 ### Model Construction
+_First three lines of the prompt were added by suggestion after running the "Project Architecture and Exploratory Data Analysis" prompt_
 ```
+Reorganize the figures and results folders moving the recently generated files into a folder named "EDA" so that the results and figures generated from the following models can be organized into their own respective folders.
+
+When splitting the data for train/test sets, ensure duplicate SMILES are kept in the same split to prevent data leakage. 
+
+Stratify by Classification to ensure all solvent families are represented in both train and test sets.
 Build a complete machine learning workflow for solvent G-score prediction.
 
 Dataset:
