@@ -531,7 +531,7 @@ Final_Descriptor_Comparison_Report.md
 
 ## AI Agents Used
 ### Track 1
-* Project Architecture and Exploratory Data Analysis:
+* Project Architecture and Exploratory Data Analysis: Claude Sonnet 4.6 (Thinking) on Antigravity IDE
 
 * Model Construction: 
 
