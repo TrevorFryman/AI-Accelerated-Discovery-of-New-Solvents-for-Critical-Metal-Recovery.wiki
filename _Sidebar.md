@@ -9,7 +9,7 @@
 * [[Implementation Plan]]
 * [[Code for Simple Models]]
 * [[Walkthroughs]]
-* [[Results]]
+* [[Results for Simple ML]]
 * [[Simple Model Comparison]]
 ### Improvement - Greenness ML Models
 * [[Molecular Representation Basics]]
