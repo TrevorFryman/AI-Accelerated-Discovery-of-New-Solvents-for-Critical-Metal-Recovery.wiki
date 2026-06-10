@@ -537,10 +537,11 @@ Final_Descriptor_Comparison_Report.md
 
 ## AI Agents Used
 ### Track 1
-* Project Architecture and Exploratory Data Analysis: Claude Sonnet 4.6 (Thinking) on Antigravity IDE
+* Project Architecture and Exploratory Data Analysis: Claude Sonnet 4.6 (Thinking) on Antigravity IDE for all of the prompt.
 
 * Model Construction: Claude Sonnet 4.6 (Thinking) on Antigravity IDE for setup and implementation plan, Gemini 3.5 Flash (Medium) on Antigravity IDE for everything up to training the ChemBERTa model, Raptor mini (Preview) on VS Code for the remainder of the prompt.
-* Fine-Tuning and Model Comparison:
+
+* Fine-Tuning and Model Comparison: GPT-5 mini (Medium) on VS Code for all of the prompt.
 
 ### Track 2
 * Exploratory Data Analysis: 
