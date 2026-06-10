@@ -539,8 +539,7 @@ Final_Descriptor_Comparison_Report.md
 ### Track 1
 * Project Architecture and Exploratory Data Analysis: Claude Sonnet 4.6 (Thinking) on Antigravity IDE
 
-* Model Construction: Claude Sonnet 4.6 (Thinking) on Antigravity IDE for setup and implementation plan, Gemini 3.5 Flash (Medium) on Antigravity IDE for the rest of the prompt.
-
+* Model Construction: Claude Sonnet 4.6 (Thinking) on Antigravity IDE for setup and implementation plan, Gemini 3.5 Flash (Medium) on Antigravity IDE for everything up to training the ChemBERTa model, Raptor mini (Preview) on VS Code for the remainder of the prompt.
 * Fine-Tuning and Model Comparison:
 
 ### Track 2
