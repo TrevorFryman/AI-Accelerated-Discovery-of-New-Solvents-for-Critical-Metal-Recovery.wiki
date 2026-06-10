@@ -216,6 +216,9 @@ Do not modify previous scripts unless explicitly instructed.
 
 ### Exploratory Data Analysis
 ```
+Each time there is a dashed line, such as "-----------", that separates sections of the prompt. Please pause and complete the task above it, and then report if that task was a success. If it is successful, ask the user if you can continue to the next section of the prompt. If it was not successful, provide a summary of what the issues were and offer the user options to fix them. Do not worry about the entire prompt as a whole. Only work section by section so that the workflow remains clean and organized. If a part of the prompt is successful, but there is the possibility of any issues that come up, pause whatever section you are currently working on, and please alert the user. If you have any questions, now is the time to ask before continuing.
+------------------------------------------------------------------------
+
 Load the GSK_dataset.csv.
 
 Perform an initial inspection of the dataset.
@@ -298,6 +301,9 @@ Generate publication-quality figures.
 
 ### Morgan Fingerprints
 ```
+Each time there is a dashed line, such as "-----------", that separates sections of the prompt. Please pause and complete the task above it, and then report if that task was a success. If it is successful, ask the user if you can continue to the next section of the prompt. If it was not successful, provide a summary of what the issues were and offer the user options to fix them. Do not worry about the entire prompt as a whole. Only work section by section so that the workflow remains clean and organized. If a part of the prompt is successful, but there is the possibility of any issues that come up, pause whatever section you are currently working on, and please alert the user. If you have any questions, now is the time to ask before continuing.
+------------------------------------------------------------------------
+
 Using the SMILES column from the GSK_dataset.csv:
 
 Generate Morgan fingerprints.
@@ -374,6 +380,9 @@ Morgan_Model_Report.md
 
 ### RDKit
 ```
+Each time there is a dashed line, such as "-----------", that separates sections of the prompt. Please pause and complete the task above it, and then report if that task was a success. If it is successful, ask the user if you can continue to the next section of the prompt. If it was not successful, provide a summary of what the issues were and offer the user options to fix them. Do not worry about the entire prompt as a whole. Only work section by section so that the workflow remains clean and organized. If a part of the prompt is successful, but there is the possibility of any issues that come up, pause whatever section you are currently working on, and please alert the user. If you have any questions, now is the time to ask before continuing.
+------------------------------------------------------------------------
+
 Using RDKit:
 
 Generate molecular descriptors from all solvent SMILES in the GSK_dataset.csv file.
@@ -438,6 +447,9 @@ RDKit_Interpretability_Report.md
 
 ### ChemBERTa
 ```
+Each time there is a dashed line, such as "-----------", that separates sections of the prompt. Please pause and complete the task above it, and then report if that task was a success. If it is successful, ask the user if you can continue to the next section of the prompt. If it was not successful, provide a summary of what the issues were and offer the user options to fix them. Do not worry about the entire prompt as a whole. Only work section by section so that the workflow remains clean and organized. If a part of the prompt is successful, but there is the possibility of any issues that come up, pause whatever section you are currently working on, and please alert the user. If you have any questions, now is the time to ask before continuing.
+------------------------------------------------------------------------
+
 Using ChemBERTa:
 
 Generate molecular embeddings from solvent SMILES in the GSK_dataset.csv file.
@@ -499,6 +511,7 @@ Include:
 Save as:
 ChemBERTa_Model_Report.md
 ```
+
 ### Model Comparison
 ```
 Compare Morgan Fingerprints, RDKit Descriptors, and ChemBERTa embeddings using identical XGBoost workflows.
@@ -517,7 +530,14 @@ Final_Descriptor_Comparison_Report.md
 ```
 
 ## AI Agents Used
+### Track 1
+* Project Architecture and Exploratory Data Analysis:
 
+* Model Construction: 
+
+* Fine-Tuning and Model Comparison:
+
+### Track 2
 * Exploratory Data Analysis: 
 
 * Morgan Fingerprints:
