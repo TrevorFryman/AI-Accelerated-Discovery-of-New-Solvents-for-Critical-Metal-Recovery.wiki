@@ -5,8 +5,8 @@ Create a personalized model for predicting a solvent's greenness.
 * Used regression model: XGBoost
 * Three different models using different descriptors:
 > * Morgan fingerprints
-> * ChemBERTa
 > * RDKit
+> * ChemBERTa
 * Test the models using
 > * RMSE
 > * R2
