@@ -17,6 +17,8 @@
 * [[Greenness ML Model Generation]]
 * [[Results for Track 1]]
 * [[Results for Track 2]]
+* [[Track 1 Model Comparison]]
+* [[Track 2 Model Comparison]]
 ### Documentation
 * [[Weekly Task and Notes]]
 ### Discussion
