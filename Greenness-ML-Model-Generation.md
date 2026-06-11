@@ -1068,8 +1068,8 @@ Include publication-quality figures and summary tables.
 ### Track 2
 * Exploratory Data Analysis: Claude Sonnet 4.6 on VS Code for all of the prompt.
 
-* Morgan Fingerprints:
+* Morgan Fingerprints: Claude Sonnet 4.6 om VS Code for all of the prompt.
 
-* RDKit:
+* RDKit: Claude Sonnet 4.6 om VS Code for all of the prompt.
 
-* Model Comparison: 
+* Model Comparison: Claude Sonnet 4.6 om VS Code for all of the prompt.
