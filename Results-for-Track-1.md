@@ -1,6 +1,6 @@
 _This page is dedicated to all the results that were generated from the models. This includes reports, graphs, plots, .json code, and .cvs files._
 
-Results for Track 1 may need to be re-evaluated due to me having to switch AI agents often since I ran out of tokens multiple times during my vibe coding. Furthermore, this results summary was generated within VS Code by Claude Fable 5.
+Results for Track 1 may need to be re-evaluated due to me having to switch AI agents often since I ran out of tokens multiple times during my vibe coding. Furthermore, this results summary was generated within VS Code by Claude Sonnet 4.6.
 
 # Track 1 — Results Summary
 
