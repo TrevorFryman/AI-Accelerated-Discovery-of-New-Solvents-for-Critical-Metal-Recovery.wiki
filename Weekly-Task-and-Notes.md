@@ -88,7 +88,7 @@ See [[Predicting Solvent Greenness]] for detailed notes.
 
 **6/11/2026**
 * Fix errors experienced for coding track 1 models and updated GitHub
-* Began vibe coding of greenness ML models - Track 2
+* Finished vibe coding for greenness ML models - Track 2
 * Weekly meeting 4 with Kailong
 
 **6/12/2026**
