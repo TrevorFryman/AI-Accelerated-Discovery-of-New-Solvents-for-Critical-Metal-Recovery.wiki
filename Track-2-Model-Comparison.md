@@ -24,7 +24,7 @@ All three pipelines were inspected for methodology consistency. All three use:
 
 Full table saved to `Descriptor_Comparison_Table.csv`.
 
-![Model Comparison Metrics](Descriptor_Comparison_Figures/model_comparison_metrics.png)
+<img width="2200" height="400" alt="image" src="https://github.com/user-attachments/assets/2787ec87-8fbd-4901-b19b-cac2d7d84001" />
 
 ## 2. Statistical Analysis
 
@@ -48,7 +48,7 @@ Because all three pipelines share identical fold assignments (same KFold configu
 | Morgan Fingerprints vs ChemBERTa Embeddings | -0.3065 | -11.604 | 0.0003 | Statistically significant difference (p < 0.05); Morgan Fingerprints has lower RMSE |
 | RDKit Descriptors vs ChemBERTa Embeddings | -0.2432 | -10.516 | 0.0005 | Statistically significant difference (p < 0.05); RDKit Descriptors has lower RMSE |
 
-![CV Distributions](Descriptor_Comparison_Figures/cv_distributions.png)
+<img width="2100" height="400" alt="image" src="https://github.com/user-attachments/assets/4b3b2cf8-dce2-4436-8928-c2989dc12a83" />
 
 At least one pairwise comparison reached statistical significance (p < 0.05) based on the 5-fold paired RMSE values. However, with only n=5 paired observations per comparison, statistical power is limited, and these results should be interpreted as suggestive rather than definitive.
 
@@ -60,7 +60,7 @@ At least one pairwise comparison reached statistical significance (p < 0.05) bas
 | RDKit Descriptors | 7 | 0.0694 | 0.0597 | 0.5030 | 0.0082 |
 | ChemBERTa Embeddings | 768 | 3.6941 | 0.2978 | 0.4954 | 0.9023 |
 
-![Computational Cost](Descriptor_Comparison_Figures/computational_cost.png)
+<img width="2100" height="1000" alt="image" src="https://github.com/user-attachments/assets/74ad6770-c889-477c-ba2e-bc9194ec376c" />
 
 `Morgan Fingerprints` is the most computationally efficient descriptor representation overall: it has the lowest descriptor-generation time (0.0125s for all 154 molecules) and requires no external pretrained model. RDKit descriptors additionally have the smallest feature dimensionality (7 features) and lowest memory footprint (0.0082 MB), making them cheapest to store and to train/serve downstream models on. ChemBERTa Embeddings are by far the most expensive: generation requires loading and running a 768-dimensional transformer (3.69s for 154 molecules on CPU), and the resulting features require 0.9023 MB vs 2.4062 MB (Morgan) and 0.0082 MB (RDKit).
 
@@ -72,7 +72,7 @@ At least one pairwise comparison reached statistical significance (p < 0.05) bas
 | RDKit Descriptors | 0.4652 | 0.0627 | 0.8288 | 0.3635 |
 | ChemBERTa Embeddings | 0.1453 | 0.0545 | 0.9977 | 0.8524 |
 
-![Overfitting Gap](Descriptor_Comparison_Figures/overfitting_gap.png)
+<img width="2400" height="900" alt="image" src="https://github.com/user-attachments/assets/2af2d114-b9d5-4414-8054-1e549f98f0bd" />
 
 ### Robustness Ranking (Most to Least Robust)
 
