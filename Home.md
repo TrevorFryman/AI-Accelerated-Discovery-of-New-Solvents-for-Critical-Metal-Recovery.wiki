@@ -32,3 +32,15 @@ Simple ML models were developed using a provided dataset: [Dataset](https://gith
 * joblib
 
 ### **Track 2**
+* numpy
+* pandas
+* matplotlib
+* seaborn
+* rdkit
+* scipy
+* scikit-learn
+* xgboost
+* shap
+* joblib
+* torch
+* transformers
