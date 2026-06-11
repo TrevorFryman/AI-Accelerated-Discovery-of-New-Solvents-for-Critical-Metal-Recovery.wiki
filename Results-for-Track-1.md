@@ -1,5 +1,7 @@
 _This page is dedicated to all the results that were generated from the models. This includes reports, graphs, plots, .json code, and .cvs files._
 
+Results for Track 1 may need to be re-evaluated due to me having to switch AI agents often since I ran out of tokens multiple times during my vibe coding. Furthermore, this results summary was generated within VS Code by Claude Fable 5.
+
 # Track 1 — Results Summary
 
 Comparison of the three feature-representation pipelines (**Morgan fingerprints**, **RDKit descriptors**, **ChemBERTa embeddings**) used to predict the greenness score (G-score). Data pulled from `results/*/metrics.json`, `results/*/cv_metrics.json`, `results/*/stability_metrics.json`, `results/*/tuning_summary.json`, and `results/model_comparison.json`. Figures pulled from `figures/*`.
