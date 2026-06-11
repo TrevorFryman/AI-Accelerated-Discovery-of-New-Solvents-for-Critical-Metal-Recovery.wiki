@@ -197,29 +197,6 @@ The final report should explain:
 ```
 
 ## Track 2 Prompts:
-
-### Project Constraints
-```
-Project Context:
-
-Goal:
-Predict solvent G-scores using XGBoost.
-
-Descriptor methods being compared:
-1. Morgan Fingerprints
-2. RDKit Descriptors
-3. ChemBERTa Embeddings
-
-Requirements:
-- Use identical train/test splits
-- Use identical random seeds
-- Use identical evaluation metrics
-- Use RMSE, MAE, and R²
-- Save all outputs to organized folders
-
-Do not modify previous scripts unless explicitly instructed.
-```
-
 ### Exploratory Data Analysis
 ```
 IMPORTANT WORKFLOW INSTRUCTIONS
