@@ -4,7 +4,7 @@ Provided here is a documentation of all the work I have done for my REU project 
 
 Simple ML models were developed using a provided dataset: [Dataset](https://github.com/TrevorFryman/AI-Accelerated-Discovery-of-New-Solvents-for-Critical-Metal-Recovery/blob/main/PersonalPrediction/data/Melting_temperature_appended_35il_03082026.csv)
 
-Required imports for simple prediction ML models:
+## Required imports for simple prediction ML models:
 * pandas
 * numpy
 * scikit-learn
@@ -13,4 +13,22 @@ Required imports for simple prediction ML models:
 * xgboost
 * rdkit
 
-Required imports for greenness prediction ML model:
+## Required imports for greenness prediction ML model:
+
+### **Track 1**
+* numpy
+* pandas
+* scipy
+* rdkit
+* xgboost
+* scikit-learn
+* shap
+* torch
+* transformers
+* sentencepiece
+* matplotlib
+* seaborn
+* tqdm
+* joblib
+
+### **Track 2**
