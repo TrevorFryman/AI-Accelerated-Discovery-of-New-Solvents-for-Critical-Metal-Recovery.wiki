@@ -363,10 +363,103 @@ Generate publication-quality figures.
 
 ### Morgan Fingerprints
 ```
-Each time there is a dashed line, such as "-----------", that separates sections of the prompt. Please pause and complete the task above it, and then report if that task was a success. If it is successful, ask the user if you can continue to the next section of the prompt. If it was not successful, provide a summary of what the issues were and offer the user options to fix them. Do not worry about the entire prompt as a whole. Only work section by section so that the workflow remains clean and organized. If a part of the prompt is successful, but there is the possibility of any issues that come up, pause whatever section you are currently working on, and please alert the user. If you have any questions, now is the time to ask before continuing.
+GLOBAL WORKFLOW INSTRUCTIONS
+
+Each time there is a dashed line, such as "-----------", that separates sections of the prompt.
+
+Treat everything above the dashed line as a single independent task.
+
+Workflow Rules:
+
+1. Complete ONLY the current section.
+2. Never begin the next section until the user explicitly approves continuation.
+3. Do not worry about future sections.
+4. After completing the section:
+
+   * Report what was completed.
+   * Report any warnings or potential issues.
+   * Report whether the task was successful.
+5. If successful:
+
+   * Stop execution.
+   * Ask the user if you may continue.
+6. If unsuccessful:
+
+   * Stop execution.
+   * Explain the issue.
+   * Suggest possible fixes.
+7. If you detect any potential issue that may impact future model comparison, stop and notify the user before continuing.
+8. Do not generate placeholder code.
+9. Do not assume dataset column names.
+10. Inspect the dataset first and use the actual column names found in the file.
+11. Use reproducible workflows whenever possible.
+12. Use:
+
+    * random_state=42
+    * numpy random seed 42
+13. Do not fit preprocessing or feature scaling on the full dataset before train-test splitting.
+14. If you have questions or require clarification, ask before proceeding.
+
+PROJECT-SPECIFIC CONTEXT
+
+This prompt represents a single independent descriptor pipeline.
+
+Pipeline:
+Morgan Fingerprints
+
+This pipeline should be developed independently of all other descriptor pipelines.
+
+Do not reference, import, modify, or assume the existence of:
+- RDKit descriptor pipelines
+- ChemBERTa pipelines
+
+The purpose of this workflow is to create a standalone Morgan Fingerprint + XGBoost model that can later be compared against other descriptor pipelines.
+
+All generated files, reports, plots, and models should remain specific to this pipeline.
+
+FUTURE COMPARISON REQUIREMENT
+
+The results from this Morgan Fingerprint pipeline will later be compared directly against RDKit Descriptor and ChemBERTa Embedding pipelines.
+
+To ensure a fair comparison:
+
+- Use identical train/test split methodology.
+- Use random_state=42.
+- Use identical evaluation metrics.
+- Use identical validation procedures whenever possible.
+- Document all preprocessing and modeling decisions.
+
+Do not introduce methodology changes that would prevent fair comparison between descriptor pipelines.
+
+FILE ORGANIZATION REQUIREMENTS
+
+All generated files must be specific to the Morgan Fingerprint pipeline.
+
+Suggested structure:
+
+descriptors/
+    Morgan_Features.csv
+
+scripts/
+    generate_morgan_features.py
+    train_morgan_baseline.py
+
+models/
+    morgan_xgboost_model.pkl
+
+results/
+    Morgan/
+
+reports/
+    Morgan_Model_Report.md
+
+Do not overwrite files from previous tasks unless explicitly instructed.
+
 ------------------------------------------------------------------------
 
 Using the SMILES column from the GSK_dataset.csv:
+
+Before generating fingerprints, inspect the dataset and identify the actual SMILES column. Do not assume the column name is "SMILES".
 
 Generate Morgan fingerprints.
 
@@ -381,7 +474,9 @@ Generate:
 generate_morgan_features.py
 
 Validate the fingerprints and generate a summary report.
+
 ------------------------------------------------------------------------
+
 Load Morgan_Features.csv.
 
 Train an XGBoost regression model for Morgan fingerprints.
@@ -406,6 +501,12 @@ Using the Morgan fingerprint model:
 Perform:
 - 5-fold cross-validation
 - Out-of-fold predictions
+- Learning curve analysis
+
+Determine whether the model appears to be:
+- Underfitting
+- Overfitting
+- Appropriately fit
 
 Calculate:
 - RMSE
@@ -413,7 +514,9 @@ Calculate:
 - R²
 
 Generate parity plots and residual plots.
+
 ------------------------------------------------------------------------
+
 Optimize the Morgan fingerprint XGBoost model.
 
 Tune:
@@ -421,6 +524,8 @@ Tune:
 - max_depth
 - learning_rate
 - subsample
+- colsample_bytree
+- min_child_weight
 
 Use RandomizedSearchCV.
 
@@ -442,64 +547,200 @@ Morgan_Model_Report.md
 
 ### RDKit
 ```
-Each time there is a dashed line, such as "-----------", that separates sections of the prompt. Please pause and complete the task above it, and then report if that task was a success. If it is successful, ask the user if you can continue to the next section of the prompt. If it was not successful, provide a summary of what the issues were and offer the user options to fix them. Do not worry about the entire prompt as a whole. Only work section by section so that the workflow remains clean and organized. If a part of the prompt is successful, but there is the possibility of any issues that come up, pause whatever section you are currently working on, and please alert the user. If you have any questions, now is the time to ask before continuing.
-------------------------------------------------------------------------
+GLOBAL WORKFLOW INSTRUCTIONS
+
+Each time there is a dashed line, such as "-----------", that separates sections of the prompt.
+
+Treat everything above the dashed line as a single independent task.
+
+Workflow Rules:
+
+1. Complete ONLY the current section.
+2. Never begin the next section until the user explicitly approves continuation.
+3. Do not worry about future sections.
+4. After completing the section:
+
+   * Report what was completed.
+   * Report any warnings or potential issues.
+   * Report whether the task was successful.
+5. If successful:
+
+   * Stop execution.
+   * Ask the user if you may continue.
+6. If unsuccessful:
+
+   * Stop execution.
+   * Explain the issue.
+   * Suggest possible fixes.
+7. If you detect any potential issue that may impact future model comparison, stop and notify the user before continuing.
+8. Do not generate placeholder code.
+9. Do not assume dataset column names.
+10. Inspect the dataset first and use the actual column names found in the file.
+11. Use reproducible workflows whenever possible.
+12. Use:
+
+    * random_state=42
+    * numpy random seed 42
+13. Do not fit preprocessing or feature scaling on the full dataset before train-test splitting.
+14. If you have questions or require clarification, ask before proceeding.
+
+PROJECT-SPECIFIC CONTEXT
+
+This prompt represents a single independent descriptor pipeline.
+
+Pipeline:
+RDKit Descriptors
+
+This pipeline should be developed independently of all other descriptor pipelines.
+
+Do not reference, import, modify, or assume the existence of:
+
+* Morgan Fingerprint pipelines
+* ChemBERTa pipelines
+
+The purpose of this workflow is to create a standalone RDKit Descriptor + XGBoost model that can later be compared against other descriptor pipelines.
+
+All generated files, reports, plots, and models should remain specific to this pipeline.
+
+FUTURE COMPARISON REQUIREMENT
+
+The results from this RDKit Descriptor pipeline will later be compared directly against Morgan Fingerprint and ChemBERTa Embedding pipelines.
+
+To ensure a fair comparison:
+
+* Use identical train/test split methodology.
+* Use random_state=42.
+* Use identical evaluation metrics.
+* Use identical validation procedures whenever possible.
+* Document all preprocessing and modeling decisions.
+
+Do not introduce methodology changes that would prevent fair comparison between descriptor pipelines.
+
+FILE ORGANIZATION REQUIREMENTS
+
+All generated files must be specific to the RDKit Descriptor pipeline.
+
+Suggested structure:
+
+descriptors/
+RDKit_Features.csv
+
+scripts/
+generate_rdkit_features.py
+train_rdkit_baseline.py
+
+models/
+rdkit_xgboost_model.pkl
+
+results/
+RDKit/
+
+reports/
+RDKit_Interpretability_Report.md
+
+Do not overwrite files from previous tasks unless explicitly instructed.
+
+------------------------------------------------------
+
+Using the SMILES column from the GSK_dataset.csv:
+
+Before generating descriptors, inspect the dataset and identify the actual SMILES column. Do not assume the column name is "SMILES".
 
 Using RDKit:
 
-Generate molecular descriptors from all solvent SMILES in the GSK_dataset.csv file.
+Generate molecular descriptors from all solvent SMILES.
 
 Include:
-- Molecular Weight
-- LogP
-- TPSA
-- HBD
-- HBA
-- Rotatable Bonds
-- Ring Count
+
+* Molecular Weight
+* LogP
+* TPSA
+* HBD
+* HBA
+* Rotatable Bonds
+* Ring Count
 
 Save as:
 RDKit_Features.csv
-------------------------------------------------------------------------
+
+Generate:
+generate_rdkit_features.py
+
+Validate the descriptors and generate a summary report.
+
+------------------------------------------------------
+
 Load RDKit_Features.csv.
 
-Train an XGBoost regression model.
+Train an XGBoost regression model for RDKit descriptors.
 
 Target:
 G-score
 
+Requirements:
+
+* 80/20 train-test split
+* random_state=42
+
 Report:
-- RMSE
-- MAE
-- R²
 
-Save model.
-
-Evaluate the RDKit XGBoost model.
-
-Perform:
-- 5-fold cross-validation
-- Out-of-fold predictions
+* RMSE
+* MAE
+* R²
 
 Generate:
-- Residual plots
-- Parity plots
-------------------------------------------------------------------------
-Optimize the RDKit descriptor model.
+train_rdkit_baseline.py
+
+Using the RDKit descriptor model:
+
+Perform:
+
+* 5-fold cross-validation
+* Out-of-fold predictions
+* Learning curve analysis
+
+Determine whether the model appears to be:
+
+* Underfitting
+* Overfitting
+* Appropriately fit
+
+Calculate:
+
+* RMSE
+* MAE
+* R²
+
+Generate:
+
+* Residual plots
+* Parity plots
+
+------------------------------------------------------
+
+Optimize the RDKit descriptor XGBoost model.
 
 Tune:
-- n_estimators
-- max_depth
-- learning_rate
-- subsample
+
+* n_estimators
+* max_depth
+* learning_rate
+* subsample
+* colsample_bytree
+* min_child_weight
+
+Use RandomizedSearchCV.
+
+Save the best model.
 
 Compare baseline and optimized models.
 
 Analyze the optimized RDKit model.
 
 Generate:
-- Feature importance plot
-- SHAP analysis
+
+* Feature importance plot
+* SHAP analysis
 
 Determine which descriptors most strongly influence G-score predictions.
 
@@ -509,66 +750,204 @@ RDKit_Interpretability_Report.md
 
 ### ChemBERTa
 ```
-Each time there is a dashed line, such as "-----------", that separates sections of the prompt. Please pause and complete the task above it, and then report if that task was a success. If it is successful, ask the user if you can continue to the next section of the prompt. If it was not successful, provide a summary of what the issues were and offer the user options to fix them. Do not worry about the entire prompt as a whole. Only work section by section so that the workflow remains clean and organized. If a part of the prompt is successful, but there is the possibility of any issues that come up, pause whatever section you are currently working on, and please alert the user. If you have any questions, now is the time to ask before continuing.
-------------------------------------------------------------------------
+GLOBAL WORKFLOW INSTRUCTIONS
+
+Each time there is a dashed line, such as "-----------", that separates sections of the prompt.
+
+Treat everything above the dashed line as a single independent task.
+
+Workflow Rules:
+
+1. Complete ONLY the current section.
+2. Never begin the next section until the user explicitly approves continuation.
+3. Do not worry about future sections.
+4. After completing the section:
+
+   * Report what was completed.
+   * Report any warnings or potential issues.
+   * Report whether the task was successful.
+5. If successful:
+
+   * Stop execution.
+   * Ask the user if you may continue.
+6. If unsuccessful:
+
+   * Stop execution.
+   * Explain the issue.
+   * Suggest possible fixes.
+7. If you detect any potential issue that may impact future model comparison, stop and notify the user before continuing.
+8. Do not generate placeholder code.
+9. Do not assume dataset column names.
+10. Inspect the dataset first and use the actual column names found in the file.
+11. Use reproducible workflows whenever possible.
+12. Use:
+
+    * random_state=42
+    * numpy random seed 42
+13. Do not fit preprocessing or feature scaling on the full dataset before train-test splitting.
+14. If you have questions or require clarification, ask before proceeding.
+
+PROJECT-SPECIFIC CONTEXT
+
+This prompt represents a single independent descriptor pipeline.
+
+Pipeline:
+ChemBERTa Embeddings
+
+This pipeline should be developed independently of all other descriptor pipelines.
+
+Do not reference, import, modify, or assume the existence of:
+
+* Morgan Fingerprint pipelines
+* RDKit Descriptor pipelines
+
+The purpose of this workflow is to create a standalone ChemBERTa Embedding + XGBoost model that can later be compared against other descriptor pipelines.
+
+All generated files, reports, plots, and models should remain specific to this pipeline.
+
+FUTURE COMPARISON REQUIREMENT
+
+The results from this ChemBERTa Embedding pipeline will later be compared directly against Morgan Fingerprint and RDKit Descriptor pipelines.
+
+To ensure a fair comparison:
+
+* Use identical train/test split methodology.
+* Use random_state=42.
+* Use identical evaluation metrics.
+* Use identical validation procedures whenever possible.
+* Document all preprocessing and modeling decisions.
+
+Do not introduce methodology changes that would prevent fair comparison between descriptor pipelines.
+
+FILE ORGANIZATION REQUIREMENTS
+
+All generated files must be specific to the ChemBERTa Embedding pipeline.
+
+Suggested structure:
+
+descriptors/
+ChemBERTa_Features.csv
+
+scripts/
+generate_chemberta_embeddings.py
+train_chemberta_baseline.py
+
+models/
+chemberta_xgboost_model.pkl
+
+results/
+ChemBERTa/
+
+reports/
+ChemBERTa_Model_Report.md
+
+Do not overwrite files from previous tasks unless explicitly instructed.
+
+--------------------------------------------------------------------
+
+Using the SMILES column from the GSK_dataset.csv:
+
+Before generating embeddings, inspect the dataset and identify the actual SMILES column. Do not assume the column name is "SMILES".
 
 Using ChemBERTa:
 
-Generate molecular embeddings from solvent SMILES in the GSK_dataset.csv file.
+Generate molecular embeddings from solvent SMILES.
 
 Requirements:
-- Use pretrained ChemBERTa model
-- Generate embeddings for every solvent
+
+* Use a pretrained ChemBERTa model
+* Generate embeddings for every solvent
+* Document the specific ChemBERTa model used
+* Save embedding dimensionality information
 
 Save as:
 ChemBERTa_Features.csv
 
 Generate:
 generate_chemberta_embeddings.py
-------------------------------------------------------------------------
+
+Validate the embeddings and generate a summary report.
+
+--------------------------------------------------------------------
+
 Load ChemBERTa_Features.csv.
 
-Train an XGBoost regression model.
+Train an XGBoost regression model for ChemBERTa embeddings.
 
 Target:
 G-score
 
-Calculate:
-- RMSE
-- MAE
-- R²
+Requirements:
 
-Save model.
+* 80/20 train-test split
+* random_state=42
 
-Evaluate the ChemBERTa model.
+Report:
 
-Perform:
-- 5-fold cross-validation
-- Out-of-fold predictions
+* RMSE
+* MAE
+* R²
 
 Generate:
-- Residual plots
-- Prediction plots
-------------------------------------------------------------------------
+train_chemberta_baseline.py
+
+Using the ChemBERTa model:
+
+Perform:
+
+* 5-fold cross-validation
+* Out-of-fold predictions
+* Learning curve analysis
+
+Determine whether the model appears to be:
+
+* Underfitting
+* Overfitting
+* Appropriately fit
+
+Calculate:
+
+* RMSE
+* MAE
+* R²
+
+Generate:
+
+* Residual plots
+* Prediction plots
+
+--------------------------------------------------------------------
+
 Optimize the ChemBERTa XGBoost model.
 
 Tune:
-- n_estimators
-- max_depth
-- learning_rate
-- subsample
+
+* n_estimators
+* max_depth
+* learning_rate
+* subsample
+* colsample_bytree
+* min_child_weight
+
+Use RandomizedSearchCV.
+
+Save the best model.
 
 Compare baseline and optimized performance.
 
 Create a complete ChemBERTa model report.
 
 Include:
-- Embedding generation methodology
-- XGBoost architecture
-- Validation metrics
-- Cross-validation results
-- Advantages
-- Limitations
+
+* Embedding generation methodology
+* ChemBERTa model information
+* XGBoost architecture
+* Hyperparameters
+* Validation metrics
+* Cross-validation results
+* Advantages
+* Limitations
+* Recommendations for future solvent-property prediction studies
 
 Save as:
 ChemBERTa_Model_Report.md
@@ -576,19 +955,129 @@ ChemBERTa_Model_Report.md
 
 ### Model Comparison
 ```
-Compare Morgan Fingerprints, RDKit Descriptors, and ChemBERTa embeddings using identical XGBoost workflows.
+GLOBAL WORKFLOW INSTRUCTIONS
+
+This prompt represents the final descriptor comparison stage of the project.
+
+The Morgan Fingerprint, RDKit Descriptor, and ChemBERTa Embedding pipelines have already been completed independently.
+
+Do not retrain models unless necessary.
+
+Use previously generated model outputs, reports, metrics, plots, and saved models whenever possible.
+
+The purpose of this workflow is to determine which descriptor representation is most suitable for future solvent-property and DES-property prediction studies.
+
+--------------------------------------------------------
+
+Compare Morgan Fingerprints, RDKit Descriptors, and ChemBERTa Embeddings using identical XGBoost workflows.
+
+Verify that all pipelines used:
+
+* random_state=42
+* identical train/test split methodology
+* identical evaluation metrics
+* identical validation procedures
+
+If methodology differences are detected, report them before continuing.
+
+--------------------------------------------------------
+
+Generate a descriptor comparison study.
+
+Include:
+
+1. Model Comparison Table
+
+For each descriptor representation report:
+
+* RMSE
+* MAE
+* R²
+* Cross-validation RMSE
+* Cross-validation MAE
+* Cross-validation R²
+
+--------------------------------------------------------
+
+2. Statistical Analysis
+
+Perform:
+
+* Paired statistical comparison where appropriate
+* Confidence interval estimation
+* Comparison of cross-validation distributions
+
+Report whether performance differences appear meaningful or likely due to random variation.
+
+--------------------------------------------------------
+
+3. Computational Cost Analysis
+
+Compare:
+
+* Descriptor generation time
+* Model training time
+* Inference time
+* Memory requirements
+* Feature dimensionality
+
+Determine which descriptor representation is most computationally efficient.
+
+--------------------------------------------------------
+
+4. Model Robustness Analysis
+
+Compare:
+
+* Cross-validation stability
+* Variance between folds
+* Evidence of overfitting
+* Evidence of underfitting
+
+Rank descriptor representations by robustness.
+
+--------------------------------------------------------
+
+5. Interpretability Analysis
+
+Compare:
+
+* Ease of interpretation
+* Explainability
+* Feature transparency
+
+Discuss advantages and limitations of:
+
+* Morgan Fingerprints
+* RDKit Descriptors
+* ChemBERTa Embeddings
+
+--------------------------------------------------------
+
+6. Final Recommendation
+
+Determine:
+
+* Best overall predictive performance
+* Best computational efficiency
+* Best interpretability
+* Best balance of performance and cost
+
+Recommend the descriptor representation that should be used for future solvent-property prediction.
+
+Also recommend the descriptor representation that should be used for future Deep Eutectic Solvent melting-point prediction.
+
+Provide justification using quantitative results.
+
+--------------------------------------------------------
 
 Generate:
-1. Model comparison table
-2. RMSE comparison
-3. MAE comparison
-4. R² comparison
-5. Statistical significance testing
-6. Computational cost comparison
-7. Recommendation for future solvent and DES property prediction
 
-Save as:
-Final_Descriptor_Comparison_Report.md
+* Descriptor_Comparison_Table.csv
+* Descriptor_Comparison_Figures/
+* Final_Descriptor_Comparison_Report.md
+
+Include publication-quality figures and summary tables.
 ```
 
 ## AI Agents Used
