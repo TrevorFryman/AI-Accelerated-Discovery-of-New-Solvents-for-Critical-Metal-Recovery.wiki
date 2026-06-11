@@ -1066,7 +1066,7 @@ Include publication-quality figures and summary tables.
 * Fine-Tuning and Model Comparison: GPT-5 mini (Medium) on VS Code for all of the prompt.
 
 ### Track 2
-* Exploratory Data Analysis: 
+* Exploratory Data Analysis: Claude Sonnet 4.6 on VS Code for all of the prompt.
 
 * Morgan Fingerprints:
 
