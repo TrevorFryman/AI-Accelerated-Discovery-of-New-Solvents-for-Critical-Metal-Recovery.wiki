@@ -222,14 +222,46 @@ Do not modify previous scripts unless explicitly instructed.
 
 ### Exploratory Data Analysis
 ```
-Each time there is a dashed line, such as "-----------", that separates sections of the prompt. Please pause and complete the task above it, and then report if that task was a success. If it is successful, ask the user if you can continue to the next section of the prompt. If it was not successful, provide a summary of what the issues were and offer the user options to fix them. Do not worry about the entire prompt as a whole. Only work section by section so that the workflow remains clean and organized. If a part of the prompt is successful, but there is the possibility of any issues that come up, pause whatever section you are currently working on, and please alert the user. If you have any questions, now is the time to ask before continuing.
-------------------------------------------------------------------------
+IMPORTANT WORKFLOW INSTRUCTIONS
 
-Load the GSK_dataset.csv.
+Each time you encounter a dashed line ("-----------"), treat everything above that line as a single independent task.
+
+Workflow Rules:
+
+1. Complete ONLY the current section.
+2. Do not continue beyond the next dashed line.
+3. After completing the section:
+
+   * Report what was completed.
+   * Report any warnings or potential issues.
+   * Report whether the task was successful.
+4. If successful:
+
+   * Stop execution.
+   * Ask the user whether to continue to the next section.
+5. If unsuccessful:
+
+   * Stop execution.
+   * Explain the issue.
+   * Suggest fixes.
+6. Never skip ahead to future sections.
+7. Treat each section as an independent checkpoint.
+
+Furthermore: 
+* Do not generate placeholder code.
+* Do not assume column names.
+* Inspect the dataset first and use the actual column names found in the file.
+
+----------------------------------------------------------------
+
+TASK 1: Dataset Inspection
+
+Load GSK_dataset.csv.
 
 Perform an initial inspection of the dataset.
 
 Tasks:
+
 1. Display dataset dimensions.
 2. Display column names.
 3. Display data types.
@@ -238,33 +270,45 @@ Tasks:
 6. Print the first 10 rows.
 
 Generate:
-- dataset_inspection.py
-- dataset_summary.md
+
+* dataset_inspection.py
+* dataset_summary.md
 
 Do not perform modeling.
+
+----------------------------------------------------------------
+
+TASK 2: Target Variable Analysis
 
 Analyze the target variable (G-score).
 
 Tasks:
+
 1. Generate histogram.
 2. Generate density plot.
 3. Generate boxplot.
 4. Calculate:
-   - Mean
-   - Median
-   - Standard deviation
-   - Min
-   - Max
-   - Skewness
+
+   * Mean
+   * Median
+   * Standard deviation
+   * Min
+   * Max
+   * Skewness
 
 Create a markdown report explaining the distribution.
 
 Save plots in:
 results/EDA/
 
+----------------------------------------------------------------
+
+TASK 3: Data Quality Assessment
+
 Perform a complete data quality assessment.
 
 Tasks:
+
 1. Detect missing values.
 2. Detect duplicate records.
 3. Detect invalid SMILES.
@@ -275,29 +319,41 @@ Generate:
 Data_Quality_Report.md
 
 Do not modify the dataset.
-------------------------------------------------------------------------
+
+----------------------------------------------------------------
+
+TASK 4: Molecular Diversity Analysis
+
 Using RDKit:
+
 1. Convert all SMILES to molecules.
 2. Calculate:
-   - Molecular Weight
-   - LogP
-   - TPSA
+
+   * Molecular Weight
+   * LogP
+   * TPSA
 
 Create:
-- Histograms
-- Pair plots
-- Correlation matrix
+
+* Histograms
+* Pair plots
+* Correlation matrix
 
 Generate a molecular diversity report.
+
+----------------------------------------------------------------
+
+TASK 5: Final EDA Report
 
 Combine all EDA analyses into a single report.
 
 Include:
-- Dataset overview
-- Data quality findings
-- G-score distribution
-- Molecular diversity analysis
-- Recommendations for machine learning
+
+* Dataset overview
+* Data quality findings
+* G-score distribution
+* Molecular diversity analysis
+* Recommendations for machine learning
 
 Save as:
 EDA_Report_Final.md
