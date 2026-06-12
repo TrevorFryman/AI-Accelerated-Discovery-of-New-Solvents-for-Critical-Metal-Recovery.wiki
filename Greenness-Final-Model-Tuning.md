@@ -1,4 +1,4 @@
-_This page is for the presentation of the selected greenness ML model._
+_This page is for the presentation of the selected greenness ML model. The orginal model was built on an XGBoost approach. However, after noticing a moderate overfitting due to the small data set, a Gaussian Process Regression was proposed over the XGBoost See **Step 7**._ 
 
 ### Results of Fine-Tuning from _[Final Greenness Model Selection](https://github.com/TrevorFryman/AI-Accelerated-Discovery-of-New-Solvents-for-Critical-Metal-Recovery/wiki/Final-Greenness-Model-Selection)_
 
@@ -36,7 +36,9 @@ apart from the origin Track 2 scripts.
 
 <img width="1200" height="750" alt="image" src="https://github.com/user-attachments/assets/9ad85862-f666-497e-ad73-ac2d812215ea" />
 
-> The model successfully captures meaningful relationships between molecular descriptors and solvent greenness, achieving an out-of-fold cross-validation R² of 0.512 and Pearson correlation of 0.72. While training performance was substantially higher (R² = 0.858), the reduction during cross-validation indicates moderate overfitting. The model remains useful for ranking and screening candidate solvents but should be considered a decision-support tool rather than a highly accurate predictor of absolute greenness scores.
+> The model successfully captures meaningful relationships between molecular descriptors and solvent greenness, achieving an out-of-fold cross-validation R² of 0.512 and Pearson correlation of 0.72. While training performance was substantially higher (R² = 0.858), the reduction during cross-validation indicates moderate overfitting. The model remains useful for ranking and screening candidate solvents, but should be considered a decision-support tool rather than a highly accurate predictor of absolute greenness scores.
+
+> The current moderate overfitting can most likely be linked to the small amount of data available in the dataset. It is recommended to try a **Gaussian Process Regression**, which tends to work better with smaller datasets. Alongside the GPR, feature pruning could also prove effective.
 
 # Origin Model vs. Final Model
 
@@ -189,3 +191,68 @@ Success check: **PASS** — Ridge and ElasticNet both fall ~0.10 R² below XGBoo
 Interpretation: XGBoost's added complexity is modestly justified for the best-performance number, but the margin over linear models is small (~0.10 R²) given the wide, overlapping CIs (all four models' CIs span roughly 0.23–0.68). This is a reasonable basis for the "both" framing the plan suggests: report XGBoost (R²=0.5050) as the primary model, but note that a simple Ridge/ElasticNet with standardized 13-descriptor inputs achieves R²≈0.40 with fully transparent coefficients — a useful secondary interpretability story, especially since the gap is within the CI overlap.
 
 Full per-fold results in results/RDKit_Baseline_Comparison_Report.md.
+
+## Step 7: GPR Descriptor Model - Final Model Report (Step 7 Replacement)
+
+Step 7 (`results/RDKit_GPR_Pruning_Report.md` in the parent `Final Model` folder) showed that a Gaussian Process Regressor (GPR, Matern(nu=1.5) + WhiteKernel, StandardScaler-normalized) on the same 13-descriptor feature set as the XGBoost final model improves the nested-CV generalization estimate from R2=0.5050 [0.3342, 0.6757] (XGBoost, Steps 4/5) to R2=0.5798 [0.5067, 0.6530] (GPR), with a substantially tighter confidence interval. Every outer fold in the nested CV selected the Matern(1.5)+White kernel, so it is fixed as the final kernel here. The model was refit on the full 154-sample dataset for deployment/reporting, and all interpretability and diagnostic plots were regenerated against this final model. The Step 7 nested-CV scores remain the headline generalization metric for this model; the full-data fit and OOF metrics below are diagnostic only.
+
+Feature columns (13): MolWt, LogP, TPSA, NumHDonors, NumHAcceptors, NumRotatableBonds, RingCount, NumAromaticRings, FractionCSP3, MolMR, HeavyAtomCount, NumAliphaticRings, BertzCT
+
+Final kernel (fitted): `1.51**2 * Matern(length_scale=3.54, nu=1.5) + WhiteKernel(noise_level=0.153)`
+
+Pipeline: `StandardScaler -> GaussianProcessRegressor(normalize_y=True, n_restarts_optimizer=5)`
+
+## Headline Generalization Metric (Step 7, Nested CV)
+
+| Metric | Model | Mean | 95% CI Lower | 95% CI Upper |
+|---|---|---|---|---|
+| RMSE | GPR (final) | 0.8111 | 0.7194 | 0.9029 |
+| MAE | GPR (final) | 0.6176 | 0.5584 | 0.6768 |
+| R2 | GPR (final) | 0.5798 | 0.5067 | 0.6530 |
+| RMSE | XGBoost (Step 4/5, prior model) | 0.8721 | 0.7238 | 1.0203 |
+| MAE | XGBoost (Step 4/5, prior model) | 0.6699 | 0.5292 | 0.8107 |
+| R2 | XGBoost (Step 4/5, prior model) | 0.5050 | 0.3342 | 0.6757 |
+
+## Diagnostic Metrics (Final Model, Not Generalization Estimates)
+
+| Set | RMSE | MAE | R2 | Pearson r |
+|---|---|---|---|---|
+| Full-data fit (refit model) | 0.3476 | 0.2700 | 0.9253 | 0.9660 |
+| OOF (5-fold SGKF, final kernel) | 0.8134 | 0.6173 | 0.5909 | 0.7709 |
+
+Mean predictive standard deviation (full-data fit): 0.6100
+
+## SHAP Ranking (Mean |SHAP value|, Final Model, KernelExplainer)
+
+| Rank | Descriptor | Mean |SHAP value| |
+|---|---|---|
+| 1 | TPSA | 0.4703 |
+| 2 | LogP | 0.3533 |
+| 3 | MolMR | 0.3026 |
+| 4 | MolWt | 0.2974 |
+| 5 | NumHDonors | 0.2348 |
+| 6 | NumHAcceptors | 0.1957 |
+| 7 | BertzCT | 0.1329 |
+| 8 | FractionCSP3 | 0.1188 |
+| 9 | RingCount | 0.1155 |
+| 10 | HeavyAtomCount | 0.0811 |
+| 11 | NumRotatableBonds | 0.0668 |
+| 12 | NumAromaticRings | 0.0572 |
+| 13 | NumAliphaticRings | 0.0393 |
+
+![SHAP Summary](GPR/shap_summary.png)
+
+![SHAP Importance Bar](GPR/shap_importance_bar.png)
+
+## Diagnostic Plots
+
+![Parity and Residual Plots](GPR/parity_residual_plots_with_stats.png)
+
+![Learning Curve](GPR/learning_curve.png)
+
+## Output Files
+
+- Final model (refit on all 154 samples): `model/gpr_model.pkl`
+- Parity/residual plot: `results/GPR/parity_residual_plots_with_stats.png`
+- SHAP plots: `results/GPR/shap_summary.png`, `results/GPR/shap_importance_bar.png`
+- Learning curve: `results/GPR/learning_curve.png`
