@@ -1,7 +1,8 @@
 ### Introduction
 * [[Home]]
 * [[Project Organization]]
-### Getting Started - Simple Models
+
+### Getting Started - Melting Point ML Models
 * [[Understanding Deep Eutectic Solvents]]
 * [[Vibe Coding Tools]]
 * [[Digest ML Code]]
@@ -11,6 +12,8 @@
 * [[Walkthroughs]]
 * [[Results for Simple ML]]
 * [[Simple Model Comparison]]
+* [[Final Melting Point Model]]
+
 ### Improvement - Greenness ML Models
 * [[Molecular Representation Basics]]
 * [[Predicting Solvent Greenness]]
@@ -19,6 +22,7 @@
 * [[Results for Track 2]]
 * [[Track 1 Model Comparison]]
 * [[Track 2 Model Comparison]]
+* [[Final Greenness Model]]
 
 ### Improvement - Metal Binding ML Models
 
