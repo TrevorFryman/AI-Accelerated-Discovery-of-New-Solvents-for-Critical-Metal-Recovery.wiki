@@ -1,6 +1,6 @@
 _This page is for the presentation of the selected greenness ML model._
 
-# Results of Fine-Tuning from _[Final Greenness Model Selection](https://github.com/TrevorFryman/AI-Accelerated-Discovery-of-New-Solvents-for-Critical-Metal-Recovery/wiki/Final-Greenness-Model-Selection)_
+### Results of Fine-Tuning from _[Final Greenness Model Selection](https://github.com/TrevorFryman/AI-Accelerated-Discovery-of-New-Solvents-for-Critical-Metal-Recovery/wiki/Final-Greenness-Model-Selection)_
 
 
 # RDKit Descriptor Model: Origin vs. Final (Fine-Tuned) Model
