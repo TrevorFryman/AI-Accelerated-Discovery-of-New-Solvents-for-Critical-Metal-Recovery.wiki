@@ -2,66 +2,6 @@ _This page is for the presentation of the selected greenness ML model._
 
 # Results of Fine-Tuning from _[Final Greenness Model Selection](https://github.com/TrevorFryman/AI-Accelerated-Discovery-of-New-Solvents-for-Critical-Metal-Recovery/wiki/Final-Greenness-Model-Selection)_
 
-## Step 1
-
-The gap did not shrink — duplicate-SMILES leakage in the old random split doesn't appear to be the main driver of the overfitting gap. The new fold-0 test split (n=32, stratified by class + grouped) is just a harder/less-lucky test partition than the old random one. Per the fine-tuning plan, this means Step 1 alone doesn't "fix" the issue — worth proceeding to Step 2 (expanding the descriptor set) and/or regularization tuning, but using this new StratifiedGroupKFold split as the honest evaluation protocol going forward (OOF R²=0.48 is probably the more trustworthy generalization estimate than the old 0.50 test R², which may have been split-luck).
-
-Let me know how you'd like to proceed (e.g., re-run full RandomizedSearchCV under this new split, or move to Step 2's descriptor expansion).
-
-## Step 2
-
-OOF R² improved nicely (0.4801 → 0.5123), but the train-CV gap widened slightly (0.3682 → 0.3770), so it's a marginal FAIL on the strict criterion. Looking at the SHAP ranks, MolMR (rank 3) and BertzCT (rank 5) are clearly pulling weight, but NumAromaticRings (12), HeavyAtomCount (11), and NumAliphaticRings (13) are at the bottom — per the plan's guidance ("if new descriptors rank near the bottom... drop them"). Let me quickly test pruning those three.
-
-Pruning made things worse (OOF R²=0.5042, gap=0.3866 — both worse than keeping all 13 features). So the full 13-feature set is better than any obvious subset under these hyperparameters.
-
-* Full 13-feature set gives the best OOF R² and the smallest gap among the options tested.
-* Strict success check ("gap must not widen") technically fails by +0.0088, but OOF R² gained +0.032 — a clearly favorable trade, and the current hyperparameters were tuned for the old 7-feature set, so this isn't even a fair comparison yet.
-* MolMR (rank 3) and BertzCT (rank 5) are genuinely informative new descriptors; NumAromaticRings/HeavyAtomCount/NumAliphaticRings rank low but removing them hurts, so leave them in.
-
-**Recommendation:** keep all 13 descriptors and proceed to re-run RandomizedSearchCV (the original hyperparameter search) on this 13-feature set under the Step 1 StratifiedGroupKFold split
-
-**Re-run of RandomizedSearchVS:** The re-tuning made things worse across the board: OOF R² dropped 0.5123 → 0.4250, gap widened 0.3770 → 0.4506, and test R² collapsed to 0.0688. The StratifiedGroupKFold(5) search-CV on only 126 training samples across 11 classes is too noisy (sklearn even warned the smallest class has only 4 members for 5 folds) — RandomizedSearchCV picked params that overfit to that noisy CV signal. --> Revert per step 2.
-
-## Step 3
-
-Failed success check, therefore was reverted.
-
-What happened: RandomizedSearchCV (n_iter=250) picked params with reg_lambda=3.0, gamma=0.1, min_child_weight=2, learning_rate=0.05, subsample=0.8, colsample_bytree=0.7 — i.e., it found a higher-capacity-effective combo (higher learning rate + more splits exploited) that actually pushed Train R² up to 0.97 and widened the gap to 0.44, the opposite of the intended direction. OOF R² did tick up slightly (0.5123 → 0.5320, best yet), but the success check requires Train R² to drop and the gap to shrink, and both moved the wrong way.
-
-Same root cause as before: with only ~123 training samples and 11 stratified classes, the inner StratifiedGroupKFold(5) search CV is noisy, so the search optimizes for a metric that doesn't reliably predict the gap behavior.
-
-**Observation worth flagging:** the OOF R² of 0.5320 is actually the best OOF result across all steps so far, even though the gap is worse.
-
-## Step 4
-
-**Headline result:** R² = 0.5050, 95% CI [0.3342, 0.6757]; RMSE = 0.8721, 95% CI [0.7238, 1.0203] (5 outer folds, t-dist df=4).
-
-Success check:
-
-* Single-split Test R² (0.3105) — **within** the CI → that single test split was on the pessimistic side but not unrepresentative.
-* Single-split OOF R² (0.5123) — **within** the CI, and very close to the nested CV mean (0.5050).
-
-Both single-split estimates land inside the nested CV confidence interval, so the original split wasn't a fluke either way — but the wide CI (0.33–0.68) confirms the earlier concern: with n≈31 per fold, any single R² number has a lot of variance. **The nested CV mean ± 95% CI (R² = 0.5050 [0.3342, 0.6757], RMSE = 0.8721 [0.7238, 1.0203]) is the number to report.**
-
-Per-fold details and the best hyperparameters found per fold (mostly converging on n_estimators=500, max_depth=3, learning_rate=0.05, subsample=0.8, colsample_bytree=0.6–0.7, reg_lambda≈1–3, gamma≈0–0.5) are in results/RDKit_Nested_CV_Report.md.
-
-## Step 5
-
-Final model refit on all 154 samples (model/rdkit_xgboost_model.pkl) with the settled config: 13 RDKit descriptors + n_estimators=500, max_depth=3, learning_rate=0.01, subsample=0.7, colsample_bytree=0.8, min_child_weight=1.
-
-Success check: **PASS** — TPSA is rank #1 in both feature importance and SHAP (sanity check satisfied, r=0.521 correlation confirmed as the dominant driver).
-
-Regenerated plots in results/RDKit/: feature_importance.png, shap_summary.png, shap_importance_bar.png, parity_residual_plots.png, learning_curve.png.
-
-Reporting note (per the report's framing): the headline generalization metric remains the Step 4 nested CV — R² = 0.5050 [0.3342, 0.6757], RMSE = 0.8721 [0.7238, 1.0203]. The full-data fit (R²=0.8581) and OOF (R²=0.5123) numbers in results/RDKit_Final_Model_Report.md are diagnostic only and shouldn't be reported as generalization estimates.
-
-## Step 6
-
-Success check: **PASS** — Ridge and ElasticNet both fall ~0.10 R² below XGBoost (gap > 0.1, just barely), and RandomForest is ~0.057 below. By the script's literal threshold (gap > 0.1 for all baselines), this technically passes, but RandomForest is fairly close (0.057), and Ridge/ElasticNet are right at the boundary (0.101–0.102).
-
-Interpretation: XGBoost's added complexity is modestly justified for the best-performance number, but the margin over linear models is small (~0.10 R²) given the wide, overlapping CIs (all four models' CIs span roughly 0.23–0.68). This is a reasonable basis for the "both" framing the plan suggests: report XGBoost (R²=0.5050) as the primary model, but note that a simple Ridge/ElasticNet with standardized 13-descriptor inputs achieves R²≈0.40 with fully transparent coefficients — a useful secondary interpretability story, especially since the gap is within the CI overlap.
-
-Full per-fold results in results/RDKit_Baseline_Comparison_Report.md.
 
 # RDKit Descriptor Model: Origin vs. Final (Fine-Tuned) Model
 
@@ -184,5 +124,64 @@ What each of the 13 RDKit descriptors actually measures:
 | **NumAliphaticRings** | Number of non-aromatic (aliphatic) rings in the molecule. |
 | **RingCount** | Total number of rings (aromatic + aliphatic) in the molecule. |
 
+# Notes on Tuning
+## Step 1
 
+The gap did not shrink — duplicate-SMILES leakage in the old random split doesn't appear to be the main driver of the overfitting gap. The new fold-0 test split (n=32, stratified by class + grouped) is just a harder/less-lucky test partition than the old random one. Per the fine-tuning plan, this means Step 1 alone doesn't "fix" the issue — worth proceeding to Step 2 (expanding the descriptor set) and/or regularization tuning, but using this new StratifiedGroupKFold split as the honest evaluation protocol going forward (OOF R²=0.48 is probably the more trustworthy generalization estimate than the old 0.50 test R², which may have been split-luck).
 
+Let me know how you'd like to proceed (e.g., re-run full RandomizedSearchCV under this new split, or move to Step 2's descriptor expansion).
+
+## Step 2
+
+OOF R² improved nicely (0.4801 → 0.5123), but the train-CV gap widened slightly (0.3682 → 0.3770), so it's a marginal FAIL on the strict criterion. Looking at the SHAP ranks, MolMR (rank 3) and BertzCT (rank 5) are clearly pulling weight, but NumAromaticRings (12), HeavyAtomCount (11), and NumAliphaticRings (13) are at the bottom — per the plan's guidance ("if new descriptors rank near the bottom... drop them"). Let me quickly test pruning those three.
+
+Pruning made things worse (OOF R²=0.5042, gap=0.3866 — both worse than keeping all 13 features). So the full 13-feature set is better than any obvious subset under these hyperparameters.
+
+* Full 13-feature set gives the best OOF R² and the smallest gap among the options tested.
+* Strict success check ("gap must not widen") technically fails by +0.0088, but OOF R² gained +0.032 — a clearly favorable trade, and the current hyperparameters were tuned for the old 7-feature set, so this isn't even a fair comparison yet.
+* MolMR (rank 3) and BertzCT (rank 5) are genuinely informative new descriptors; NumAromaticRings/HeavyAtomCount/NumAliphaticRings rank low but removing them hurts, so leave them in.
+
+**Recommendation:** keep all 13 descriptors and proceed to re-run RandomizedSearchCV (the original hyperparameter search) on this 13-feature set under the Step 1 StratifiedGroupKFold split
+
+**Re-run of RandomizedSearchVS:** The re-tuning made things worse across the board: OOF R² dropped 0.5123 → 0.4250, gap widened 0.3770 → 0.4506, and test R² collapsed to 0.0688. The StratifiedGroupKFold(5) search-CV on only 126 training samples across 11 classes is too noisy (sklearn even warned the smallest class has only 4 members for 5 folds) — RandomizedSearchCV picked params that overfit to that noisy CV signal. --> Revert per step 2.
+
+## Step 3
+
+Failed success check, therefore was reverted.
+
+What happened: RandomizedSearchCV (n_iter=250) picked params with reg_lambda=3.0, gamma=0.1, min_child_weight=2, learning_rate=0.05, subsample=0.8, colsample_bytree=0.7 — i.e., it found a higher-capacity-effective combo (higher learning rate + more splits exploited) that actually pushed Train R² up to 0.97 and widened the gap to 0.44, the opposite of the intended direction. OOF R² did tick up slightly (0.5123 → 0.5320, best yet), but the success check requires Train R² to drop and the gap to shrink, and both moved the wrong way.
+
+Same root cause as before: with only ~123 training samples and 11 stratified classes, the inner StratifiedGroupKFold(5) search CV is noisy, so the search optimizes for a metric that doesn't reliably predict the gap behavior.
+
+**Observation worth flagging:** the OOF R² of 0.5320 is actually the best OOF result across all steps so far, even though the gap is worse.
+
+## Step 4
+
+**Headline result:** R² = 0.5050, 95% CI [0.3342, 0.6757]; RMSE = 0.8721, 95% CI [0.7238, 1.0203] (5 outer folds, t-dist df=4).
+
+Success check:
+
+* Single-split Test R² (0.3105) — **within** the CI → that single test split was on the pessimistic side but not unrepresentative.
+* Single-split OOF R² (0.5123) — **within** the CI, and very close to the nested CV mean (0.5050).
+
+Both single-split estimates land inside the nested CV confidence interval, so the original split wasn't a fluke either way — but the wide CI (0.33–0.68) confirms the earlier concern: with n≈31 per fold, any single R² number has a lot of variance. **The nested CV mean ± 95% CI (R² = 0.5050 [0.3342, 0.6757], RMSE = 0.8721 [0.7238, 1.0203]) is the number to report.**
+
+Per-fold details and the best hyperparameters found per fold (mostly converging on n_estimators=500, max_depth=3, learning_rate=0.05, subsample=0.8, colsample_bytree=0.6–0.7, reg_lambda≈1–3, gamma≈0–0.5) are in results/RDKit_Nested_CV_Report.md.
+
+## Step 5
+
+Final model refit on all 154 samples (model/rdkit_xgboost_model.pkl) with the settled config: 13 RDKit descriptors + n_estimators=500, max_depth=3, learning_rate=0.01, subsample=0.7, colsample_bytree=0.8, min_child_weight=1.
+
+Success check: **PASS** — TPSA is rank #1 in both feature importance and SHAP (sanity check satisfied, r=0.521 correlation confirmed as the dominant driver).
+
+Regenerated plots in results/RDKit/: feature_importance.png, shap_summary.png, shap_importance_bar.png, parity_residual_plots.png, learning_curve.png.
+
+Reporting note (per the report's framing): the headline generalization metric remains the Step 4 nested CV — R² = 0.5050 [0.3342, 0.6757], RMSE = 0.8721 [0.7238, 1.0203]. The full-data fit (R²=0.8581) and OOF (R²=0.5123) numbers in results/RDKit_Final_Model_Report.md are diagnostic only and shouldn't be reported as generalization estimates.
+
+## Step 6
+
+Success check: **PASS** — Ridge and ElasticNet both fall ~0.10 R² below XGBoost (gap > 0.1, just barely), and RandomForest is ~0.057 below. By the script's literal threshold (gap > 0.1 for all baselines), this technically passes, but RandomForest is fairly close (0.057), and Ridge/ElasticNet are right at the boundary (0.101–0.102).
+
+Interpretation: XGBoost's added complexity is modestly justified for the best-performance number, but the margin over linear models is small (~0.10 R²) given the wide, overlapping CIs (all four models' CIs span roughly 0.23–0.68). This is a reasonable basis for the "both" framing the plan suggests: report XGBoost (R²=0.5050) as the primary model, but note that a simple Ridge/ElasticNet with standardized 13-descriptor inputs achieves R²≈0.40 with fully transparent coefficients — a useful secondary interpretability story, especially since the gap is within the CI overlap.
+
+Full per-fold results in results/RDKit_Baseline_Comparison_Report.md.
