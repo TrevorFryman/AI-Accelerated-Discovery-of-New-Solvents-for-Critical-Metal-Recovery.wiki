@@ -36,7 +36,7 @@ apart from the origin Track 2 scripts.
 
 <img width="1200" height="750" alt="image" src="https://github.com/user-attachments/assets/9ad85862-f666-497e-ad73-ac2d812215ea" />
 
-> 
+> The model successfully captures meaningful relationships between molecular descriptors and solvent greenness, achieving an out-of-fold cross-validation R² of 0.512 and Pearson correlation of 0.72. While training performance was substantially higher (R² = 0.858), the reduction during cross-validation indicates moderate overfitting. The model remains useful for ranking and screening candidate solvents but should be considered a decision-support tool rather than a highly accurate predictor of absolute greenness scores.
 
 # Origin Model vs. Final Model
 
