@@ -60,17 +60,17 @@ The five most influential descriptors for the GPR model's predictions are:
 
 This is broadly consistent with the previous XGBoost model, where TPSA was also the top feature — reinforcing that polarity-related descriptors are the primary chemical drivers of the G-score.
 
-![SHAP Summary Plot](results/GPR/shap_summary.png)
+<img width="1100" height="900" alt="image" src="https://github.com/user-attachments/assets/58c644fe-bac3-4775-b2c5-a7b67fa3651e" />
 
 *Each point is one solvent. Position along the x-axis shows how much that descriptor pushed the prediction up (right) or down (left) for that solvent; color shows whether the descriptor's value was high (red) or low (blue).*
 
-![SHAP Importance (Mean |SHAP value|)](results/GPR/shap_importance_bar.png)
+<img width="1100" height="900" alt="image" src="https://github.com/user-attachments/assets/3a0e29f6-c30a-4d17-babf-cf4c1596ff5e" />
 
 *Overall ranking of descriptor importance, averaged across all 154 solvents.*
 
 ## Model Performance
 
-![Parity and Residual Plots](results/GPR/parity_residual_plots_with_stats.png)
+<img width="1200" height="900" alt="image" src="https://github.com/user-attachments/assets/003f6a67-c7fe-495d-9aca-a9fb39d7338f" />
 
 - **Top row:** full-dataset fit (diagnostic only — the model has seen these points during training).
 - **Bottom row:** out-of-fold (OOF) predictions from 5-fold cross-validation, i.e. each prediction is made by a model that never saw that solvent during training. This is the more realistic picture of real-world performance (RMSE=0.81, R²=0.59, Pearson r=0.77).
