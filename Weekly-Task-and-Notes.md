@@ -92,3 +92,9 @@ See [[Predicting Solvent Greenness]] for detailed notes.
 * Weekly meeting 4 with Kailong
 
 **6/12/2026**
+* Compared greenness models and choose one to fine-tune
+* Fine-tuned RDKit model
+* Compared new model to paper on predicting solvent greenness
+* Met with Dr. Shi
+
+# Week 3
