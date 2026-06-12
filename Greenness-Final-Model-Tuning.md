@@ -248,6 +248,8 @@ Mean predictive standard deviation (full-data fit): 0.6100
 
 <img width="1200" height="900" alt="image" src="https://github.com/user-attachments/assets/003f6a67-c7fe-495d-9aca-a9fb39d7338f" />
 
+> The Gaussian Process Regression model demonstrated the strongest predictive performance among the evaluated models, achieving an out-of-fold cross-validation R² of 0.591, RMSE of 0.81, and Pearson correlation coefficient of 0.77. While training performance was substantially higher (R² = 0.925), indicating some degree of overfitting, the model retained improved predictive accuracy on unseen data compared with previous approaches. Residual analysis showed errors centered around zero without major systematic trends, suggesting that the model captures meaningful structure–property relationships relevant to solvent greenness prediction.
+
 <img width="1200" height="900" alt="image" src="https://github.com/user-attachments/assets/4d9b2ab3-7344-45fe-b9ed-f44acfc9e93b" />
 
 ## Output Files
