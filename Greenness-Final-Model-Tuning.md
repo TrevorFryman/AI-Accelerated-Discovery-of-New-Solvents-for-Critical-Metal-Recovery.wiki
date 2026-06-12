@@ -34,6 +34,10 @@ apart from the origin Track 2 scripts.
 
 ---
 
+<img width="1200" height="750" alt="image" src="https://github.com/user-attachments/assets/9ad85862-f666-497e-ad73-ac2d812215ea" />
+
+> 
+
 # Origin Model vs. Final Model
 
 | | **Origin Model** (Track 2) | **Final Model** |
