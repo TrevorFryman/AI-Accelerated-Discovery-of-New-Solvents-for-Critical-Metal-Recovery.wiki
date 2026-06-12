@@ -22,7 +22,7 @@
 * [[Results for Track 2]]
 * [[Track 1 Model Comparison]]
 * [[Track 2 Model Comparison]]
-* [[Final Greenness Model]]
+* [[Final Greenness Model Selection]]
 
 ### Improvement - Metal Binding ML Models
 
