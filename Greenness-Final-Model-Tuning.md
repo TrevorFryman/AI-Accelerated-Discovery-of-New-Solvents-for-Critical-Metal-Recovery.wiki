@@ -240,15 +240,15 @@ Mean predictive standard deviation (full-data fit): 0.6100
 | 12 | NumAromaticRings | 0.0572 |
 | 13 | NumAliphaticRings | 0.0393 |
 
-![SHAP Summary](GPR/shap_summary.png)
+<img width="1100" height="900" alt="image" src="https://github.com/user-attachments/assets/58c644fe-bac3-4775-b2c5-a7b67fa3651e" />
 
-![SHAP Importance Bar](GPR/shap_importance_bar.png)
+<img width="1100" height="900" alt="image" src="https://github.com/user-attachments/assets/3a0e29f6-c30a-4d17-babf-cf4c1596ff5e" />
 
 ## Diagnostic Plots
 
-![Parity and Residual Plots](GPR/parity_residual_plots_with_stats.png)
+<img width="1200" height="900" alt="image" src="https://github.com/user-attachments/assets/003f6a67-c7fe-495d-9aca-a9fb39d7338f" />
 
-![Learning Curve](GPR/learning_curve.png)
+<img width="1200" height="900" alt="image" src="https://github.com/user-attachments/assets/4d9b2ab3-7344-45fe-b9ed-f44acfc9e93b" />
 
 ## Output Files
 
