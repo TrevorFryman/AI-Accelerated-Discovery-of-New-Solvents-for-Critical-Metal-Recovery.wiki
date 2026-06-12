@@ -1,3 +1,16 @@
+# Solvent Greenness (G-score) Model — Gaussian Process Regression
+
+## Overview
+
+This model predicts a solvent's **G-score** (a continuous "greenness" rating) from 13 molecular descriptors computed with RDKit from the solvent's SMILES string. It is a **Gaussian Process Regressor (GPR)** with a Matern(ν=1.5) + White-noise kernel, trained on a 154-solvent dataset.
+
+This model **replaces the previous XGBoost final model** as the primary deployment model. It was selected after a nested cross-validation comparison showed it generalizes better and more *consistently* to unseen solvents — directly addressing the overfitting observed in the XGBoost version.
+
+| | XGBoost (previous final model) | **GPR (this model)** |
+|---|---|---|
+| Nested-CV R² (mean, 95% CI) | 0.505 [0.334, 0.676] | **0.580 [0.507, 0.653]** |
+| Nested-CV RMSE | 0.872 | **0.811** |
+| Nested-CV MAE | 0.670 | **0.618** |
 
 The GPR model is both more accurate on average **and** far more consistent across folds (CI width 0.15 vs. 0.34) — it never dropped below R²=0.51 on any held-out fold, whereas XGBoost dropped as low as R²=0.28.
 
