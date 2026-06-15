@@ -98,3 +98,27 @@ See [[Predicting Solvent Greenness]] for detailed notes.
 * Changed XGBoost to GPR approach
 
 # Week 3
+
+## Tasks
+
+1. Read the paper below and understand the behind chemistry: metal–ligand coordination, stability constants, and how selectivity can be inferred. [https://pubs.acs.org/doi/10.1021/acs.jcim.5c01546](https://nam04.safelinks.protection.outlook.com/?url=https%3A%2F%2Fpubs.acs.org%2Fdoi%2F10.1021%2Facs.jcim.5c01546&data=05%7C02%7CTrevor.Fryman%40uky.edu%7C2c61ddd9a9934fc5926508deca45eea8%7C2b30530b69b64457b818481cb53d42ae%7C0%7C0%7C639170598862698951%7CUnknown%7CTWFpbGZsb3d8eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJXaW4zMiIsIkFOIjoiTWFpbCIsIldUIjoyfQ%3D%3D%7C0%7C%7C%7C&sdata=Xg0xK4evTYyQZAbGoftruY3okHwmtmA9j5HhCTfxXVA%3D&reserved=0)
+
+See [Metal-Ligand Coordination](https://github.com/TrevorFryman/AI-Accelerated-Discovery-of-New-Solvents-for-Critical-Metal-Recovery/wiki/Metal%E2%80%90Ligand-Coordination) for notes.
+
+2. Execute the model reported in the paper. Calculate the logK for the DES ligands in the melting point dataset with respect to cobalt and nickel.
+
+See [Metal Binding Model](https://github.com/TrevorFryman/AI-Accelerated-Discovery-of-New-Solvents-for-Critical-Metal-Recovery/wiki/Metal-Binding-Model) for results and notes.
+
+3. Prepare 2-3 DES solvents.
+
+See [DES Preparation](https://github.com/TrevorFryman/AI-Accelerated-Discovery-of-New-Solvents-for-Critical-Metal-Recovery/wiki/DES-Preparation) for notes.
+
+**6/15/2026:**
+*  
+**6/16/2026:**
+*	
+**6/17/2026:**
+*	 
+**6/18/2026:**
+* 	 
+
