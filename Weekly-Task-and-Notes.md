@@ -115,10 +115,14 @@ See [DES Preparation](https://github.com/TrevorFryman/AI-Accelerated-Discovery-o
 
 **6/15/2026:**
 *  
+
 **6/16/2026:**
-*	
+*
+	
 **6/17/2026:**
-*	 
+*
+	 
 **6/18/2026:**
-* 	 
+* 
+ 
 
