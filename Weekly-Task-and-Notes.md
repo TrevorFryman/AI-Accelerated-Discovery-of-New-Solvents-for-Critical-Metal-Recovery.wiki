@@ -114,7 +114,11 @@ See [Metal Binding Model](https://github.com/TrevorFryman/AI-Accelerated-Discove
 See [DES Preparation](https://github.com/TrevorFryman/AI-Accelerated-Discovery-of-New-Solvents-for-Critical-Metal-Recovery/wiki/DES-Preparation) for notes.
 
 **6/15/2026:**
-*  
+* Update notes/task page on GitHub.
+* Read and take notes on metal binding paper. Uploaded to GitHub Wiki.
+* Met with Dr. Shi.
+* Begin exploring Metal-Binding ML Model.
+
 
 **6/16/2026:**
 *
