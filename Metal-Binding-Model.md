@@ -173,5 +173,175 @@ _Below is the results from running the model mentioned in [A Comprehensive Machi
 
 ## Prompt
 ```
+PROJECT OBJECTIVE
+
+I want to predict metal-ligand stability constants (logK) for Deep Eutectic Solvent (DES) ligands against:
+
+* Cobalt (Co)
+* Nickel (Ni)
+
+I have already downloaded:
+
+1. stabilityconstant-ml-models repository
+2. Chemprop repository
+
+I also have:
+
+* DES melting point dataset
+* Additional ligand datasets
+
+The goal is to determine the most scientifically reliable workflow for generating logK predictions for DES ligands.
+
+IMPORTANT:
+
+Do not immediately run models.
+
+First perform a complete project assessment.
+
+---
+
+TASK 1: Repository Assessment
+
+Analyze the stabilityconstant-ml-models repository.
+
+Determine:
+
+* Purpose of each model
+* Required inputs
+* Expected outputs
+* Training datasets
+* Model checkpoints
+* Python version requirements
+* Chemprop version requirements
+* Dependency requirements
+
+Generate:
+
+Repository_Assessment.md
+
+Stop and report findings before continuing.
+
+---
+
+TASK 2: Chemprop Compatibility Assessment
+
+Determine:
+
+* Original Chemprop version used by the repository
+* Current Chemprop version installed
+* Compatibility status
+
+Evaluate two approaches:
+
+Approach A:
+Legacy environment using original Chemprop version.
+
+Approach B:
+Modern environment using current Chemprop version and checkpoint conversion tools.
+
+For each approach report:
+
+* Advantages
+* Risks
+* Reproducibility
+* Expected model fidelity
+* Long-term maintainability
+
+Recommend the approach most likely to produce scientifically reliable results.
+
+Generate:
+
+Chemprop_Compatibility_Report.md
+
+Stop and report findings before continuing.
+
+---
+
+TASK 3: Dataset Assessment
+
+Identify all available datasets.
+
+Include:
+
+* Repository datasets
+* Melting_temperature_appended.csv
+* GSK_dataset.csv
+
+Determine:
+
+* Number of entries
+* Relevant columns
+* SMILES availability
+* Metal identifiers
+* Missing data
+* Suitability for logK prediction
+
+Generate:
+
+Dataset_Assessment.md
+
+Stop and report findings before continuing.
+
+---
+
+TASK 4: DES Ligand Prediction Strategy
+
+Determine how DES ligands can be converted into valid model inputs.
+
+Evaluate:
+
+* HBA representation
+* HBD representation
+* Combined DES representation
+* Metal-specific predictions
+
+Recommend the best methodology for predicting:
+
+* Co logK
+* Ni logK
+
+Generate:
+
+Prediction_Strategy.md
+
+Stop and report findings before continuing.
+
+---
+
+TASK 5: Model Execution
+
+Only after completing Tasks 1-4:
+
+Run the most scientifically appropriate workflow.
+
+Use:
+
+* Recommended Chemprop environment
+* Recommended model(s)
+* Recommended preprocessing
+
+Generate logK predictions for:
+
+* Cobalt
+* Nickel
+
+Save outputs separately.
+
+Generate:
+
+Co_LogK_Predictions.csv
+Ni_LogK_Predictions.csv
+
+Generate a final report describing:
+
+* Models used
+* Inputs used
+* Assumptions
+* Limitations
+* Confidence in predictions
+
+Save as:
+
+Final_LogK_Prediction_Report.md
 
 ```
