@@ -167,7 +167,7 @@ To predict log K against Co²⁺/Ni²⁺, the workflow would be: extract candida
 4. Two paths forward: (A) use v2.2.3's built-in `chemprop convert -c v1_to_v2` + `--multi-hot-atom-featurizer-mode v1` (reuses what's already downloaded, M2's single-molecule case is the well-supported conversion path), or (B) install the actual Chemprop v1.5.2 in a separate, older-Python environment and follow the README verbatim.
 5. Local environment has `torch`/`rdkit`/`pandas` ready but is missing `chemprop` and `lightning`; Python 3.14 is compatible with v2.2.3 but not with v1.5.2.
 
-_Below is the results from running the model mentioned in [A Comprehensive Machine Learning Model for Metal–Ligand Binding Prediction: Applications in Chemistry and Biology](https://pubs.acs.org/doi/10.1021/acs.jcim.5c01546)_
+_Below is the prompt and subsequent response for generating and running [A Comprehensive Machine Learning Model for Metal–Ligand Binding Prediction: Applications in Chemistry and Biology](https://pubs.acs.org/doi/10.1021/acs.jcim.5c01546)_
 
 # Metal Binding ML Use
 
