@@ -27,6 +27,9 @@
 * [[Greenness Model]]
 
 ### Improvement - Metal Binding ML Models
+* [[Metal-Ligand Coordination]]
+* [[Metal Binding Model]]
+* [[DES Preparation]]
 
 ### Documentation
 * [[Weekly Task and Notes]]
