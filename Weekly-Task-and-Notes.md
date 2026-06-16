@@ -107,7 +107,11 @@ See [Metal-Ligand Coordination](https://github.com/TrevorFryman/AI-Accelerated-D
 
 2. Execute the model reported in the paper. Calculate the logK for the DES ligands in the melting point dataset with respect to cobalt and nickel.
 
-See [Metal Binding Model](https://github.com/TrevorFryman/AI-Accelerated-Discovery-of-New-Solvents-for-Critical-Metal-Recovery/wiki/Metal-Binding-Model) for results and notes.
+See [Metal Binding Model Use](https://github.com/TrevorFryman/AI-Accelerated-Discovery-of-New-Solvents-for-Critical-Metal-Recovery/wiki/Metal-Binding-Model) for preparation to use the metal binding prediction model.
+
+See [Metal Binding Model Results](https://github.com/TrevorFryman/AI-Accelerated-Discovery-of-New-Solvents-for-Critical-Metal-Recovery/wiki/Metal-Binding-Model-Results) for an assessment of the repositories and data used.
+
+See [Metal Binding Model Figures](https://github.com/TrevorFryman/AI-Accelerated-Discovery-of-New-Solvents-for-Critical-Metal-Recovery/wiki/Metal-Binding-Model-Figures) for figures that illustrate the top predictions.
 
 3. Prepare 2-3 DES solvents.
 
