@@ -1,6 +1,7 @@
 ### Introduction
 * [[Home]]
 * [[Project Organization]]
+* [[Materials and Methods]]
 
 ### Getting Started - Melting Point ML Models
 * [[Understanding Deep Eutectic Solvents]]
