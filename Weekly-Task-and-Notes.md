@@ -125,7 +125,9 @@ See [DES Preparation](https://github.com/TrevorFryman/AI-Accelerated-Discovery-o
 
 
 **6/16/2026:**
-*
+* Materials and Methods paper of work done to submit for REU update.
+* GitHub wiki – Metal binding use, results, and figures pages.
+
 	
 **6/17/2026:**
 *
