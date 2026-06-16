@@ -127,8 +127,10 @@ See [DES Preparation](https://github.com/TrevorFryman/AI-Accelerated-Discovery-o
 **6/16/2026:**
 * Materials and Methods paper of work done to submit for REU update.
 * GitHub wiki – Metal binding use, results, and figures pages.
+* Deliverable 1 notes – Understanding metal-ligand coordination and stability constants.
+* Deliverable 2 notes – Predicting logK values for external datasets.
+* Weekly meeting 5 with Kailong.
 
-	
 **6/17/2026:**
 *
 	 
