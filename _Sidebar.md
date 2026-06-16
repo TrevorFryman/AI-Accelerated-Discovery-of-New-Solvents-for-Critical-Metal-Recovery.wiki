@@ -34,9 +34,13 @@
 * [[Metal Binding Model Figures]]
 * [[DES Preparation]]
 
+### Solvent Screening
+* [[Selecting Solvents with ML]]
+* [[Solvents Selected]]
+* [[Solvent Screening]]
+
 ### Documentation
 * [[Weekly Task and Notes]]
-### Discussion
 
 ### Conclusion
 * 
