@@ -1,30 +1,8 @@
 # Metal-Binding Figures — DES Ligand Co²⁺ / Ni²⁺ Stability Constant Predictions
 
-> **Setup note for wiki editors** — Images are stored in the `figures/` folder of this wiki's git
-> repository. To add or update them:
-> ```
-> git clone https://github.com/YOUR-USERNAME/YOUR-REPO.wiki.git
-> # copy the figures/ folder into the cloned wiki directory
-> git add figures/
-> git commit -m "Add metal-binding figures"
-> git push
-> ```
-> Once pushed, all image links below will resolve automatically. Replace `YOUR-USERNAME/YOUR-REPO`
-> with your actual GitHub username and repository name.
-
----
-
-These figures accompany the full methodology and results described in
-[[Final LogK Prediction Report]] and [[DES Ligand Prediction Strategy]].
-All predictions use the **M2 SMILES-only model** (5-fold ensemble, Chemprop v1.5.2),
-producing log K₁ (first stepwise stability constant, 25 °C, aqueous reference) for
-**164 candidate DES ligand fragments** against Co²⁺ and Ni²⁺.
-
----
-
 ## Figure 1 — Model Validation: Predicted vs. Experimental log K₁
 
-![Sanity check parity plots for Co and Ni](figures/fig1_sanity_check_parity.png)
+<img width="1200" height="700" alt="image" src="https://github.com/user-attachments/assets/bfc41130-ea48-4b16-a0c3-40cfeb12b9ba" />
 
 **What it shows:** Parity plots comparing the M2 ensemble's predictions against the
 published experimental log K₁ values from the model's own held-out test set —
@@ -47,7 +25,7 @@ trusting the DES predictions in Figures 2–7.
 
 ## Figure 2 — Co²⁺ vs. Ni²⁺ Binding Affinity (Selectivity Scatter)
 
-![Co vs Ni logK scatter coloured by selectivity](figures/fig2_co_vs_ni_scatter.png)
+<img width="1200" height="1000" alt="image" src="https://github.com/user-attachments/assets/0cb140d5-004f-43d7-b519-7febfae7a0a8" />
 
 **What it shows:** Each of the 164 candidate DES ligand fragments plotted as a
 point with its predicted Co²⁺ log K₁ on the x-axis and Ni²⁺ log K₁ on the
@@ -70,7 +48,7 @@ affinity for both metals.
 
 ## Figure 3 — Top 25 Predicted Binders (Grouped Bar Chart)
 
-![Top 25 ligands ranked by mean logK with Co and Ni bars](figures/fig3_top25_binders_bar.png)
+<img width="1500" height="1200" alt="image" src="https://github.com/user-attachments/assets/df428419-fef0-4f16-8876-9789df89d42a" />
 
 **What it shows:** Horizontal grouped bar chart of the 25 DES ligand fragments
 with the highest average predicted log K₁ across both metals. Blue bars = Co²⁺,
@@ -92,7 +70,7 @@ the model's internal uncertainty estimate for each prediction.
 
 ## Figure 4 — Distribution of Predicted log K₁ Across All DES Ligands
 
-![Histogram and KDE of logK for Co and Ni, with mean lines](figures/fig4_logK_distribution.png)
+<img width="1200" height="700" alt="image" src="https://github.com/user-attachments/assets/40b93d53-45d3-4c04-b35a-6602b3073ef9" />
 
 **What it shows:** Overlaid histograms (bars) and kernel density estimates (lines)
 of the predicted log K₁ for all 164 ligands against Co²⁺ and Ni²⁺. Dashed vertical
@@ -117,7 +95,7 @@ ranking rather than artefact.
 
 ## Figure 5 — Prediction Confidence: Ensemble Spread vs. Predicted log K₁
 
-![Scatter of LogK_std vs LogK_mean for Co and Ni](figures/fig5_confidence_std_vs_mean.png)
+<img width="1200" height="500" alt="image" src="https://github.com/user-attachments/assets/68fbdab1-3848-4268-b6f3-ca6f73e95394" />
 
 **What it shows:** For each of the 164 ligands and each metal, the **5-fold ensemble
 standard deviation** (y-axis, a per-prediction uncertainty proxy) plotted against the
@@ -139,7 +117,7 @@ threshold (std > 1.5).
 
 ## Figure 6 — Metal Selectivity: Ni²⁺ vs. Co²⁺ Preference (Diverging Bar)
 
-![Diverging bar chart of Ni minus Co logK delta](figures/fig6_selectivity_delta.png)
+<img width="1200" height="1000" alt="image" src="https://github.com/user-attachments/assets/0998e5da-d9aa-48c2-8234-6018fd978d97" />
 
 **What it shows:** Δ log K₁ = (Ni²⁺ logK) − (Co²⁺ logK) for the top-20
 most Co²⁺-selective (blue, negative Δ) and top-20 most Ni²⁺-selective (red,
@@ -161,7 +139,7 @@ positive Δ) DES ligand fragments. Ligands are sorted by Δ.
 
 ## Figure 7 — Predicted log K₁ by Functional Group Class
 
-![Box and strip plots of logK grouped by chemical class for Co and Ni](figures/fig7_class_breakdown_boxplot.png)
+<img width="1200" height="500" alt="image" src="https://github.com/user-attachments/assets/cd47bb1f-8d36-46dc-a700-b0ff591c9dd5" />
 
 **What it shows:** Box plots (with individual points overlaid as a strip plot)
 of predicted log K₁ grouped by assigned functional-group class, for both Co²⁺
@@ -209,6 +187,3 @@ The underlying data for all figures is available in the repository:
 | `Ni_LogK_Predictions.csv` | Same structure for Ni²⁺ |
 | `candidate_ligand_fragments_full.csv` | All 181 unique DES fragments with filtering decisions and exclusion reasons |
 
-See [[Final LogK Prediction Report]] for full methodology, assumptions, and confidence
-assessment. See [[DES Ligand Prediction Strategy]] for the decomposition and filtering
-rules used to derive the 164 candidate ligands from the DES melting-point dataset.
