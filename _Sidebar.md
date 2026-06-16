@@ -30,6 +30,7 @@
 * [[Metal‐Ligand Coordination]]
 * [[Metal Binding Model Use]]
 * [[Metal Binding Model Results]]
+* [[Metal Binding Model Figures]]
 * [[DES Preparation]]
 
 ### Documentation
