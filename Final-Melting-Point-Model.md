@@ -1,4 +1,13 @@
 
+Workflow Overview:
+1. Assess the existing model
+2. Optimize it
+3. Validate it
+4. Analyze limitations
+5. Screen candidates
+6. Estimate uncertainty
+7. Generate ranked candidate lists
+8. Produce publication-quality documentation
 
 ## Prompt
 ```
@@ -12,6 +21,41 @@ This model will prioritize predicting Tmelt, K value that is provided in the fol
 Model optimization should prioritize generalization performance rather than maximizing training accuracy.
 
 Avoid overfitting and select the model most likely to perform well on unseen DES candidates.
+
+Every file that is generated should be saved to a folder relating to its file type. For example, .cvs files saved to a folder named CVSs.
+
+------------------------------------------------------------
+
+EXISTING MODEL ASSESSMENT
+
+Before optimization:
+
+1. Load the existing XGBoost model.
+2. Inspect the model architecture.
+3. Inspect the preprocessing pipeline.
+4. Identify:
+   - Input features
+   - Target variable
+   - Hyperparameters
+   - Training methodology
+5. Verify compatibility between:
+   - Existing model
+   - Training dataset
+   - Candidate dataset
+
+Determine whether:
+
+A. The existing model should be further optimized.
+
+OR
+
+B. A completely new model should be trained.
+
+Justify the decision using model performance and dataset compatibility.
+
+Document findings in:
+
+Existing_Model_Assessment.md
 
 ------------------------------------------------------------
 
@@ -127,6 +171,27 @@ If a significant improvement is identified, document it, but do not modify the e
 
 ------------------------------------------------------------
 
+DESCRIPTOR UTILIZATION CHECK
+
+Determine whether the current XGBoost model uses molecular structure information.
+
+Inspect whether the model incorporates:
+
+- SMILES strings
+- Morgan fingerprints
+- RDKit descriptors
+- ChemBERTa embeddings
+
+If molecular structure information is not being used:
+
+1. Quantify the limitation.
+2. Estimate potential improvement opportunities.
+3. Recommend descriptor-based enhancements.
+
+Do not modify the workflow without user approval.
+
+------------------------------------------------------------
+
 Create a prediction and screening workflow using the optimized XGBoost model.
 
 Load the optimized XGBoost model from:
@@ -148,6 +213,20 @@ Before ranking candidates:
 3. Remove candidates with missing values.
 4. Flag extrapolation risk if features fall outside the training data range.
 5. Verify predicted Tmelt is physically reasonable.
+6. Estimate prediction uncertainty.
+
+For each prediction:
+
+- Calculate uncertainty estimates where possible.
+- Identify high-confidence predictions.
+- Identify low-confidence predictions.
+
+Flag candidates that have:
+
+- High extrapolation risk
+- High prediction uncertainty
+
+Include uncertainty information in all output files.
 
 ------------------------------------------------------------
 
@@ -180,10 +259,12 @@ Ranking Criteria
 
 Rank candidates using:
 
-1. Distance from target temperature range center.
-2. Prediction confidence.
-3. Similarity to training data.
-4. Physical plausibility.
+1. Prediction confidence.
+2. Similarity to training data.
+3. Physical plausibility.
+4. Distance from target temperature range center.
+
+Provide the ranking score used for each candidate.
 
 Do not rank solely by predicted Tmelt.
 
@@ -198,6 +279,20 @@ RoomTemp_Top25.csv
 WarmTemp_Top25.csv
 
 Prediction_Summary.csv
+
+Generate:
+
+Candidate_Master_List.csv
+
+Include:
+
+- Predicted Tmelt, K
+- Confidence score
+- Similarity score
+- Screening status
+- RoomTemp flag
+- WarmTemp flag
+- Ranking score
 
 ------------------------------------------------------------
 
