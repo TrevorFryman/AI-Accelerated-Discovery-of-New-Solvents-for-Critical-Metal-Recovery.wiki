@@ -135,7 +135,8 @@ See [DES Preparation](https://github.com/TrevorFryman/AI-Accelerated-Discovery-o
 * REU Workshop - Results and Discussion 
 * Optimize MP prediction model and generate 4 list consisting of top 25 candidates based on Kailongs dataset.
 * Greenness prediction model generation of top 25 candidates.
-* Setup data exploration chart on excel for easy data interpretation.
+* Set up a data exploration chart on excel for easy data interpretation.
+* Generated top 25 binding candidates for Ni and CO.
 
 	 
 **6/18/2026:**
