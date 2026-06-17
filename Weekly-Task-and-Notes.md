@@ -133,7 +133,10 @@ See [DES Preparation](https://github.com/TrevorFryman/AI-Accelerated-Discovery-o
 
 **6/17/2026:**
 * REU Workshop - Results and Discussion 
-* Optimize the melting point model for use on the poster.
+* Optimize MP prediction model and generate 4 list consisting of top 25 candidates based on Kailongs dataset.
+* Greenness prediction model generation of top 25 candidates.
+* Setup data exploration chart on excel for easy data interpretation.
+
 	 
 **6/18/2026:**
 * 
