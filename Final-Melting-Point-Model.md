@@ -22,7 +22,7 @@ Model optimization should prioritize generalization performance rather than maxi
 
 Avoid overfitting and select the model most likely to perform well on unseen DES candidates.
 
-Every file that is generated should be saved to a folder relating to its file type. For example, .cvs files saved to a folder named CVSs.
+Every file that is generated should be saved to a folder relating to its file type. For example, .csv files saved to a folder named CSVs.
 
 ------------------------------------------------------------
 
