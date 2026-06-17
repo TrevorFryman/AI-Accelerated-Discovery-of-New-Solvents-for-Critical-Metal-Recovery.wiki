@@ -13,7 +13,7 @@
 * [[Walkthroughs]]
 * [[Results for Simple ML]]
 * [[Simple Model Comparison]]
-* [[Final Melting Point Model]]
+* [[Final Melting Point Model Selection]]
 
 ### Improvement - Greenness ML Models
 * [[Molecular Representation Basics]]
