@@ -132,7 +132,8 @@ See [DES Preparation](https://github.com/TrevorFryman/AI-Accelerated-Discovery-o
 * Weekly meeting 5 with Kailong.
 
 **6/17/2026:**
-*
+* REU Workshop - Results and Discussion 
+* Optimize the melting point model for use on the poster.
 	 
 **6/18/2026:**
 * 
