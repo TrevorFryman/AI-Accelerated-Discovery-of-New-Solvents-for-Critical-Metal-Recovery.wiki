@@ -531,7 +531,7 @@ Total numeric features: **19** (original 5 + 14 RDKit molecular descriptors)
 <img width="1000" height="500" alt="image" src="https://github.com/user-attachments/assets/79ea3a55-260a-4c2d-9286-b17c302efc6b" />
 
 ## 8. Model Comparison Chart
-![Model Comparison](../Images/baseline_vs_rdkit_rmse.png)
+<img width="1000" height="300" alt="image" src="https://github.com/user-attachments/assets/b02c94d6-d77c-41df-a8fd-4090d8988f2c" />
 
 ## 9. Deployment
 - Saved: `Models/xgboost_rdkit_optimized.pkl`
