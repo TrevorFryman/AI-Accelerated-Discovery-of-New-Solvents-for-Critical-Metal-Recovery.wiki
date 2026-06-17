@@ -2,7 +2,7 @@
 
 ## Structure
 
-The poster will have three sections: ML Models, Solvent Screening, and Experimental Validation
+The poster will have three sections: ML Models, Solvent Screening, and Experimental Validation. The poster will also include information on NSF and UK BAE department.
 
 ### **ML Models:**
 * Melting Point - represents processing
