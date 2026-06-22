@@ -3,7 +3,7 @@
 * [[Project Organization]]
 * [[Materials and Methods]]
 
-### Getting Started - Melting Point ML Models
+### Machine Learning - Melting Point ML Models
 * [[Understanding Deep Eutectic Solvents]]
 * [[Vibe Coding Tools]]
 * [[Digest ML Code]]
@@ -16,7 +16,7 @@
 * [[Final Melting Point Model Selection]]
 * [[Final Melting Point Model Results]]
 
-### Improvement - Greenness ML Models
+### Machine Learning - Greenness ML Models
 * [[Molecular Representation Basics]]
 * [[Predicting Solvent Greenness]]
 * [[Greenness ML Model Generation]]
@@ -28,7 +28,7 @@
 * [[Greenness Final Model Tuning]]
 * [[Greenness Model]]
 
-### Improvement - Metal Binding ML Models
+### Machine Learning - Metal Binding ML Models
 * [[Metal‐Ligand Coordination]]
 * [[Metal Binding Model Use]]
 * [[Metal Binding Model Results]]
