@@ -140,6 +140,24 @@ See [DES Preparation](https://github.com/TrevorFryman/AI-Accelerated-Discovery-o
 
 	 
 **6/18/2026:**
-* 
+* REU Meeting, imposter syndrome
+* Data Organization.
+
+# Week 4
+
+## Tasks
+
+1. Begin proster preparation. Create a draft for the poster.
+
+**6/22/2026:**
+* Poster preparation slide show.
+
+**6/23/2026:**
+
+**6/24/2026:**
+
+**6/25/2026:**
+
+**6/27/2026:**
  
 
