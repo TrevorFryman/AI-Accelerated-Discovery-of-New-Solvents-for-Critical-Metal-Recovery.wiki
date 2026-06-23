@@ -147,12 +147,15 @@ See [DES Preparation](https://github.com/TrevorFryman/AI-Accelerated-Discovery-o
 
 ## Tasks
 
-1. Begin proster preparation. Create a draft for the poster.
+1. Begin poster preparation. Create a **draft** for the poster of the work that has been completed so far.
 
 **6/22/2026:**
 * Poster preparation slide show.
+* Basic overview section and ML models basic info and figures.
 
 **6/23/2026:**
+* Poster layout mockup
+* Pamphlet layout mockup
 
 **6/24/2026:**
 
