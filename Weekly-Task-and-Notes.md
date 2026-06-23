@@ -156,6 +156,7 @@ See [DES Preparation](https://github.com/TrevorFryman/AI-Accelerated-Discovery-o
 **6/23/2026:**
 * Poster layout mockup
 * Pamphlet layout mockup
+* Data analysis of all top 25 candidates from models.
 
 **6/24/2026:**
 
