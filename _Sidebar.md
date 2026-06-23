@@ -44,6 +44,7 @@
 * [[Weekly Task and Notes]]
 
 ### Conclusion
-* 
+* [[Findings]]
 * [[Poster]]
+* [[Datasets]]
 * [[Resources]]
