@@ -1,3 +1,5 @@
+**_Need to go back and shorten this list down to 2-3 DESs_**
+
 ## 1. 1,10-Phenanthroline + Thymol
 
 **Chemical name:** 1,10-Phenanthroline — dipyrido[3,2-a:2',3'-c]phenazine-free bidentate diimine; paired with Thymol — 5-methyl-2-(propan-2-yl)phenol
