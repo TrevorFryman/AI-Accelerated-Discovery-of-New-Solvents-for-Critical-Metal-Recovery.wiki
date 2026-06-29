@@ -159,9 +159,26 @@ See [DES Preparation](https://github.com/TrevorFryman/AI-Accelerated-Discovery-o
 * Data analysis of all top 25 candidates from models.
 
 **6/24/2026:**
+* Data analysis
 
-**6/25/2026:**
+# Week 5
 
-**6/27/2026:**
+## Tasks
+1. Learn DES preparation basics in lab
+2. Learn experimental basics and perform a simple one.
+
+**6/29/2026:**
+* Prepared six DESs in lab.
+* Add basics of top 5 choices (for screening) to slide show - candidates subject to change.
+* Prepare stock solution for simple experiment on 7/1/2026.
+
+**6/30/2026:**
+* REU - Roberson Forest Trip
+
+**7/1/2026:**
+*
+
+**7/2/2026:**
+*
  
 
