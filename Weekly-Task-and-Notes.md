@@ -170,15 +170,30 @@ See [DES Preparation](https://github.com/TrevorFryman/AI-Accelerated-Discovery-o
 **6/29/2026:**
 * Prepared six DESs in lab.
 * Add basics of top 5 choices (for screening) to slide show - candidates subject to change.
-* Prepare stock solution for simple experiment on 7/1/2026.
+* Prepare stock solution for simple experiment
 
 **6/30/2026:**
 * REU - Roberson Forest Trip
 
 **7/1/2026:**
-*
+* Simple experiment preparation: 
+* pH manipulation of stock solution
 
 **7/2/2026:**
-*
+* Finished pH manipulation of stock solution
+* Chemical disposal in labs
+* Weekly meeting 6 with Kailong
  
+# Week 6
+## Tasks
+1. Put together poster draft mockup on PowerPoint.
+2. Complete the simple extraction experiment with Yuxuan.
+
+**7/6/2026:**
+* Worked with Yuxuan to do the first 5 sets of extraction experiment using spent Grain (basic experiment): waiting 24 for centrifuge at 30 RPM (or 60 I am not sure – need to ask)
+* Final figure selection for half of the poster.
+* Selected 2 DESs for poster presentation; need one more
+
+**7/7/2026:**
+* 
 
