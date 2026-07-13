@@ -216,11 +216,14 @@ Focus on extraction experiments
 * Thursday–Friday: Perform the metal extraction experiments and, if time allows, use ICP-OES to determine the metal concentrations.
 
 **7/13/2026:**
-* Begin work on project abstract.
+* Begin work on the project's abstract.
 * Prepare the DES solvent.
+* Put prepared solvents into the oven for 4-5 hours.
+* Continue poster preparation and organization.
 
 **7/14/2026:**
-*
+* Finish the project's abstract.
+
 **7/15/2026:**
 *	
 **7/16/2026:**
