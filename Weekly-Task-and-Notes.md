@@ -190,10 +190,54 @@ See [DES Preparation](https://github.com/TrevorFryman/AI-Accelerated-Discovery-o
 2. Complete the simple extraction experiment with Yuxuan.
 
 **7/6/2026:**
-* Worked with Yuxuan to do the first 5 sets of extraction experiment using spent Grain (basic experiment): waiting 24 for centrifuge at 30 RPM (or 60 I am not sure – need to ask)
+* Worked with Yuxuan to do the first 5 sets of the extraction experiment using spent Grain (basic experiment): waiting 24 for the rotator at 30 RPM.
 * Final figure selection for half of the poster.
 * Selected 2 DESs for poster presentation; need one more
 
 **7/7/2026:**
+* Put samples from rotator into centrifuge at 4500 rpm for 10 minutes.
+* Created samples for ICP-OES testing.
+
+**7/8/2026:**
+* REU Meeting - Poster Preparation
+
+**7/9/2026:**
+* S1075 Conference - Poster presentations and James B. Beam Institute tour.
+
+**7/10/2026:**
+* REU Event - Industry tours; Center for Applied Energy Research and Alltech.
+
+# Week 7
+## Tasks
+Focus on extraction experiments
+* Monday: Prepare the DES solvent.
+* Tuesday: Examine DES formation and discuss poster preparation.
+* Wednesday: No lab activities. I will be traveling to Indianapolis for a short conference.
+* Thursday–Friday: Perform the metal extraction experiments and, if time allows, use ICP-OES to determine the metal concentrations.
+
+**7/13/2026:**
+* Begin work on project abstract.
+* Prepare the DES solvent.
+
+**7/14/2026:**
+*
+**7/15/2026:**
+*	
+**7/16/2026:**
+* 	
+**7/17/2026:**
 * 
+
+# Week 8
+## Tasks
+**7/20/2026:**
+*	
+**7/21/2026:**
+*	
+**7/22/2026:**
+*	
+**7/23/2026:**
+*
+**7/24/2026:**
+*	
 
