@@ -212,7 +212,7 @@ See [DES Preparation](https://github.com/TrevorFryman/AI-Accelerated-Discovery-o
 Focus on extraction experiments
 * Monday: Prepare the DES solvent.
 * Tuesday: Examine DES formation and discuss poster preparation.
-* Wednesday: No lab activities. I will be traveling to Indianapolis for a short conference.
+* Wednesday: No lab activities. Kailong will be traveling to Indianapolis for a short conference.
 * Thursday–Friday: Perform the metal extraction experiments and, if time allows, use ICP-OES to determine the metal concentrations.
 
 **7/13/2026:**
