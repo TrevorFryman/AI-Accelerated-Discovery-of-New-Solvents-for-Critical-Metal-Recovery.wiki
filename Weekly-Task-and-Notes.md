@@ -223,6 +223,7 @@ Focus on extraction experiments
 
 **7/14/2026:**
 * Finish the project's abstract.
+* Prepare more DESs.
 
 **7/15/2026:**
 *	
