@@ -226,7 +226,9 @@ Focus on extraction experiments
 * Prepare more DESs.
 
 **7/15/2026:**
-*	
+* REU meeting - High Impact Presentations
+* Poster design
+
 **7/16/2026:**
 * 	
 **7/17/2026:**
