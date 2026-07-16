@@ -230,7 +230,13 @@ Focus on extraction experiments
 * Poster design
 
 **7/16/2026:**
-* 	
+* Create diluted samples for biological extraction (simple experiment 1)
+* Transfer three DES into centrifuge tubes for extraction experiment 2
+> * Three DESs: Thymol + N,N-Dimethylcapramide, Thymol + Menthol+Boc-Ala-OH, Thymol + Phenyl Salicylate
+> * Three  pHs: 3, 4, 5.5
+* Put on rotator for 24 hours: 24 RPM
+* REU meeting: Mindfulness Training
+
 **7/17/2026:**
 * 
 
