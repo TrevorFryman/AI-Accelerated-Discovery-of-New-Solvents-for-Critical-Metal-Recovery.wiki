@@ -236,6 +236,7 @@ Focus on extraction experiments
 > * Three  pHs: 3, 4, 5.5
 * Put on rotator for 24 hours: 24 RPM
 * REU meeting: Mindfulness Training
+* Poster Organization 
 
 **7/17/2026:**
 * 
