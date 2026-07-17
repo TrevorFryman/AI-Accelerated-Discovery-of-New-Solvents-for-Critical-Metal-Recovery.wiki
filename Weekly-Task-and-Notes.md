@@ -244,17 +244,22 @@ Focus on extraction experiments
 * Create control samples, diluted 100x, for both experiments. 
 * Transfer all samples to ICP and gather results. 
 * Poster organization.
+* GitHub Wiki documentation update
 
 # Week 8
 ## Tasks
 **7/20/2026:**
-*	
+* 
+	
 **7/21/2026:**
-*	
+* REU trip: Mammoth Cave
+	
 **7/22/2026:**
-*	
+*
+	
 **7/23/2026:**
 *
+
 **7/24/2026:**
 *	
 
