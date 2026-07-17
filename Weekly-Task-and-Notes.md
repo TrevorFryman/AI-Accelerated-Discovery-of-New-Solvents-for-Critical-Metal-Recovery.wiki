@@ -230,8 +230,8 @@ Focus on extraction experiments
 * Poster design
 
 **7/16/2026:**
-* Create diluted samples for biological extraction (simple experiment 1)
-* Transfer three DES into centrifuge tubes for extraction experiment 2
+* Create diluted samples (100x) for biological extraction (simple experiment 1)
+* Transfer three DESs into centrifuge tubes for extraction experiment 2
 > * Three DESs: Thymol + N,N-Dimethylcapramide, Thymol + Menthol+Boc-Ala-OH, Thymol + Phenyl Salicylate
 > * Three  pHs: 3, 4, 5.5
 * Put on rotator for 24 hours: 24 RPM
@@ -239,7 +239,11 @@ Focus on extraction experiments
 * Poster Organization 
 
 **7/17/2026:**
-* 
+* Take experiment 2 samples off the rotator and place them into the centrifuge at 10,000 RPM for 5 minutes to separate aqueous and DES phases.
+* Prepare diluted samples for experiment 2.
+* Create control samples, diluted 100x, for both experiments. 
+* Transfer all samples to ICP and gather results. 
+* Poster organization.
 
 # Week 8
 ## Tasks
