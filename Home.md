@@ -1,8 +1,10 @@
-Welcome to the AI Accelerated Discovery of New Solvents for Critical Metal Recovery wiki!
+Welcome to the AI-Guided Discovery of New Solvents for Critical Metal Recovery wiki!
 
-Provided here is a documentation of all the work I have done for my REU project at the University of Kentucky during the summer of 2026.
+Provided here is documentation of all the work I have done for my REU project at the University of Kentucky during the summer of 2026.
 
-The wiki is organized into...
+The wiki is organized into six sections: Introduction, Melting Point Model, Greenness Model, Metal Binding Model, Solvent Screening, and Documentation. 
+
+It is used more as an organizational document than an academic posting.
 
 # ML Models - Required imports
 ## Required imports for Simple Prediction ML models:
