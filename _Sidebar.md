@@ -38,13 +38,7 @@
 ### Solvent Screening
 * [[Selecting Solvents with ML]]
 * [[Solvents Selected]]
-* [[Solvent Screening]]
 
 ### Documentation
 * [[Weekly Task and Notes]]
-
-### Conclusion
-* [[Findings]]
-* [[Poster]]
-* [[Datasets]]
 * [[Resources]]
