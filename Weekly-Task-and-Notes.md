@@ -249,17 +249,24 @@ Focus on extraction experiments
 # Week 8
 ## Tasks
 **7/20/2026:**
-* 
+* Poster Preparation
+* Meeting with Kailong
+* Experimental Validation—Materials and Methods
 	
 **7/21/2026:**
 * REU trip: Mammoth Cave
 	
 **7/22/2026:**
-*
+* Poster Preparation
+* Experimental data organization
+* Sample photographing
 	
 **7/23/2026:**
-*
+* Meeting with Kailong
+* Poster Finalization
+* Graduate Students Panel
 
 **7/24/2026:**
-*	
+* Sampling meeting catch-up
+* Post submission
 
