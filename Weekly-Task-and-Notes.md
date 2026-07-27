@@ -268,5 +268,5 @@ Focus on extraction experiments
 
 **7/24/2026:**
 * Sampling meeting catch-up
-* Post submission
+* Poster submission
 
